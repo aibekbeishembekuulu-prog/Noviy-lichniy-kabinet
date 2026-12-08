@@ -349,10 +349,35 @@ const tg_id=tg?.initDataUnsafe?.user?.id?String(tg.initDataUnsafe.user.id):param
 let profileData={},allParcels=[],currentFilter="all",mapInstance=null;
 
 function api(url){
- return fetch(url).then(r=>{
-  if(!r.ok)throw Error("Network error");
-  return r.json();
- });
+
+  return fetch(url, {
+    method: "GET",
+    redirect: "follow",
+    cache: "no-store"
+  })
+
+  .then(response => {
+
+    return response.text();
+
+  })
+
+  .then(text => {
+
+    try {
+
+      return JSON.parse(text);
+
+    } catch(error) {
+
+      console.error("API RESPONSE:", text);
+
+      throw new Error("API JSON эмес жооп кайтарды");
+
+    }
+
+  });
+
 }
 
 function toast(m){
