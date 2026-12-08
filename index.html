@@ -457,13 +457,13 @@ function requestPickup(){
 
   })
 
-  .catch(error => {
+ .catch(error => {
 
-    console.error("PICKUP ERROR:", error);
+  console.error("PICKUP ERROR:", error);
 
-    toast("Ошибка соединения. Попробуйте позже");
+  toast("Ката: " + error.message);
 
-  });
+});
 
 }
 function go(page,button){
