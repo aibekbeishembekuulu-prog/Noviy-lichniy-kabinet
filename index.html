@@ -334,7 +334,11 @@ min-height:130px;padding:15px;
 <div class="toast" id="toast"></div>
 
 <script>
-const API_URL ="https://script.google.com/macros/s/AKfycbyekZVKNUhjoyHB4y9HiKya3o5ug2cXFGL9s4EyEK5i3WeyL147D-4m4jsBFJE-Q4EL/exec"
+// ЭСКИ API — иштеп жаткан жеке кабинет
+const API_URL = "https://script.google.com/macros/s/AKfycbwVgYyCu8YuPxqhdkOra1F0FfSENe44ys-Ad_wRdQp3CfuR2ISzlWZ4Irt7_IFz3a_2/exec";
+
+// ЖАҢЫ API — кошумча функциялар
+const ADDON_API_URL = "https://script.google.com/macros/s/AKfycbyekZVKNUhjoyHB4y9HiKya3o5ug2cXFGL9s4EyEK5i3WeyL147D-4m4jsBFJE-Q4EL/exec";
 
 const tg=window.Telegram?.WebApp;
 if(tg){tg.ready();tg.expand();}
@@ -414,25 +418,35 @@ function shareReferral(){
 
 /* PICKUP REQUEST */
 function requestPickup(){
- if(!tg_id)return toast("Откройте кабинет через Telegram");
- if(!profileData.client_code)return toast("Профиль ещё не загружен");
 
- if(!confirm("Сообщить офису, что вы едете за посылкой?"))return;
+ if(!tg_id)
+  return toast("Откройте кабинет через Telegram");
+
+ if(!profileData.client_code)
+  return toast("Профиль ещё не загружен");
+
+ if(!confirm("Сообщить офису, что вы едете за посылкой?"))
+  return;
 
  toast("Отправляем запрос...");
 
- api(API_URL+"?action=pickup_request&tg_id="+encodeURIComponent(tg_id))
+ api(ADDON_API_URL+"?action=pickup_request&tg_id="+encodeURIComponent(tg_id))
+
  .then(d=>{
-  if(d.status==="ok"){
+
+  if(d.success === true){
    toast("Офис получил уведомление! 🚗");
   }else{
-   toast(d.message||"Не удалось отправить уведомление");
+   toast(d.message||d.error||"Не удалось отправить уведомление");
   }
+
  })
+
  .catch(e=>{
   console.error(e);
   toast("Ошибка отправки. Попробуйте позже");
  });
+
 }
 
 function go(page,button){
@@ -603,6 +617,7 @@ function renderMapParcelList(){
    API action unknown_parcels must be implemented in Apps Script.
 */
 function loadUnknownParcels(){
+
  let el=document.getElementById("unknownList");
 
  if(!tg_id){
@@ -612,9 +627,12 @@ function loadUnknownParcels(){
 
  el.innerHTML='<div class="empty"><div>🔎</div>Загрузка...</div>';
 
- api(API_URL+"?action=unknown_parcels&tg_id="+encodeURIComponent(tg_id))
+ api(ADDON_API_URL+"?action=unknown_parcels&tg_id="+encodeURIComponent(tg_id))
+
  .then(d=>{
-  if(d.status!=="ok")throw Error("Unknown parcels API error");
+
+  if(d.success !== true)
+   throw Error(d.error||d.message||"Unknown parcels API error");
 
   let list=d.parcels||d.unknown||[];
 
@@ -624,23 +642,34 @@ function loadUnknownParcels(){
   }
 
   el.innerHTML=list.map(p=>`
+
    <div class="parcel-card">
+
     <div class="parcel-top">
      <div class="track">${esc(track(p))}</div>
      <div class="status way">Не привязана</div>
     </div>
+
     <div class="parcel-meta">
      <span>📅 ${esc(p.date_arrived||p.date_sent||"-")}</span>
      <b>${esc(p.price??p.total_sum??"-")} сом</b>
     </div>
-   </div>`).join("");
- })
- .catch(e=>{
-  console.error(e);
-  el.innerHTML='<div class="empty"><div>⚠️</div>Функция пока не подключена к API</div>';
- });
-}
 
+   </div>
+
+  `).join("");
+
+ })
+
+ .catch(e=>{
+
+  console.error(e);
+
+  el.innerHTML='<div class="empty"><div>⚠️</div>Не удалось загрузить неизвестные посылки</div>';
+
+ });
+
+}
 function initMap(){
  if(mapInstance||!window.L)return;
 
