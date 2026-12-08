@@ -419,36 +419,53 @@ function shareReferral(){
 /* PICKUP REQUEST */
 function requestPickup(){
 
- if(!tg_id)
-  return toast("Откройте кабинет через Telegram");
-
- if(!profileData.client_code)
-  return toast("Профиль ещё не загружен");
-
- if(!confirm("Сообщить офису, что вы едете за посылкой?"))
-  return;
-
- toast("Отправляем запрос...");
-
- api(ADDON_API_URL+"?action=pickup_request&tg_id="+encodeURIComponent(tg_id))
-
- .then(d=>{
-
-  if(d.success === true){
-   toast("Офис получил уведомление! 🚗");
-  }else{
-   toast(d.message||d.error||"Не удалось отправить уведомление");
+  if(!tg_id){
+    return toast("Откройте кабинет через Telegram");
   }
 
- })
+  if(!profileData.client_code){
+    return toast("Профиль ещё не загружен");
+  }
 
- .catch(e=>{
-  console.error(e);
-  toast("Ошибка отправки. Попробуйте позже");
- });
+  if(!confirm("Сообщить офису, что вы едете за посылкой?")){
+    return;
+  }
+
+  toast("Отправляем запрос...");
+
+  api(
+    ADDON_API_URL +
+    "?action=pickup_request&tg_id=" +
+    encodeURIComponent(tg_id)
+  )
+
+  .then(d => {
+
+    if(d.success === true){
+
+      toast("Офис получил уведомление! 🚗");
+
+    }else if(d.error === "Офисте посылка жок"){
+
+      toast("У вас пока нет посылок в офисе 📦");
+
+    }else{
+
+      toast(d.error || d.message || "Не удалось отправить уведомление");
+
+    }
+
+  })
+
+  .catch(error => {
+
+    console.error("PICKUP ERROR:", error);
+
+    toast("Ошибка соединения. Попробуйте позже");
+
+  });
 
 }
-
 function go(page,button){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  const target=document.getElementById(page+"Page");
