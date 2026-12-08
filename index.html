@@ -43,6 +43,7 @@ border-radius:0 0 34px 34px
 .content{padding:17px 14px}
 .page{display:none}
 .page.active{display:block}
+
 .wallets{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .wallet{background:#fff;border:1px solid #f0eff3;border-radius:21px;padding:13px 9px;min-height:130px;display:flex;align-items:center;gap:8px}
 .wallet-icon{width:52px;height:52px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;font-size:28px}
@@ -53,6 +54,18 @@ border-radius:0 0 34px 34px
 .wallet-number small{font-size:11px}
 .wallet-action{border:0;border-radius:30px;padding:9px 10px;margin-top:9px;font-size:10px;font-weight:bold}
 .red{background:var(--red);color:white}.pink{background:#ffe0e8;color:#a6001a}
+
+/* Pickup CTA */
+.pickup-wallet{
+background:linear-gradient(135deg,#fff,#fff0f2);
+border:1px solid #ffd4db;
+min-height:130px;padding:15px;
+}
+.pickup-wallet .wallet-info{width:100%;min-width:0}
+.pickup-wallet .wallet-icon{margin-bottom:8px}
+.pickup-wallet .wallet-action{width:100%;padding:11px;font-size:12px}
+.pickup-wallet .wallet-number{font-size:15px;white-space:normal;line-height:1.4}
+
 .section{background:#fff;border:1px solid #efedf1;border-radius:22px;padding:15px 12px;margin-top:15px}
 .section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:15px}
 .section-title h2{font-size:18px;margin:0;font-weight:900}
@@ -72,7 +85,7 @@ border-radius:0 0 34px 34px
 .vip-name{font-size:30px;font-weight:900;color:#ffe18b;margin-top:4px}
 .vip-discount{display:inline-block;background:#ffe18b;color:#4a2a00;padding:7px 10px;border-radius:30px;font-size:10px;font-weight:bold;margin-top:5px}
 .vip-more{border:0;background:#fff;color:#bd001c;padding:9px 10px;border-radius:20px;font-size:10px;font-weight:bold;white-space:nowrap}
-.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:15px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:15px}
 .quick button{min-width:0;min-height:105px;border:1px solid #eeeaf0;border-radius:18px;background:#fff;padding:10px 4px;color:#242329;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
 .quick-icon{font-size:29px;color:#e50929;line-height:1}
 .quick-label{font-size:10px;line-height:1.35;text-align:center}
@@ -111,9 +124,16 @@ border-radius:0 0 34px 34px
 .nav-icon{font-size:25px;line-height:1}
 .nav.active{color:#d90925;font-weight:bold}
 .nav.active:after{content:"";position:absolute;bottom:-7px;height:3px;width:72%;background:#d90925;border-radius:5px}
-.toast{position:fixed;z-index:3000;bottom:95px;left:50%;transform:translateX(-50%);background:#202024;color:white;padding:12px 18px;border-radius:25px;font-size:12px;opacity:0;pointer-events:none;transition:.2s}
+.toast{position:fixed;z-index:3000;bottom:95px;left:50%;transform:translateX(-50%);background:#202024;color:white;padding:12px 18px;border-radius:25px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;max-width:90%;text-align:center}
 .toast.show{opacity:1}
-@media(max-width:380px){.wallet{padding:10px 6px;gap:6px}.wallet-icon{width:43px;height:43px;font-size:24px}.wallet-number{font-size:19px}.parcel-emoji{font-size:29px}.parcel-label{font-size:9px}.user-name{font-size:19px}}
+@media(max-width:380px){
+.wallet{padding:10px 6px;gap:6px}
+.wallet-icon{width:43px;height:43px;font-size:24px}
+.wallet-number{font-size:19px}
+.parcel-emoji{font-size:29px}
+.parcel-label{font-size:9px}
+.user-name{font-size:19px}
+}
 </style>
 </head>
 
@@ -126,7 +146,10 @@ border-radius:0 0 34px 34px
    <img class="logo" src="logo.jpg" onerror="this.style.display='none'">
    <div><div class="brand-title">Tez Kargo</div><div class="brand-sub">Быстрая доставка из Китая</div></div>
   </div>
-  <div><button class="top-icon" onclick="toast('Уведомления')">♧</button><button class="top-icon" onclick="go('profile')">⚙</button></div>
+  <div>
+   <button class="top-icon" onclick="toast('Уведомления')">♧</button>
+   <button class="top-icon" onclick="go('profile')">⚙</button>
+  </div>
  </div>
  <div class="user-card">
   <div class="avatar">👤</div>
@@ -143,8 +166,27 @@ border-radius:0 0 34px 34px
 
 <section class="page active" id="homePage">
  <div class="wallets">
-  <div class="wallet"><div class="wallet-icon money">👛</div><div class="wallet-info"><div class="wallet-label">Ваш баланс</div><div class="wallet-number"><span id="balance">0</span> <small>сом</small></div><button class="wallet-action red" onclick="toast('Пополнение пока недоступно')">Пополнить ›</button></div></div>
-  <div class="wallet"><div class="wallet-icon points">⭐</div><div class="wallet-info"><div class="wallet-label">Ваши бонусы</div><div class="wallet-number"><span id="bonus">0</span> <small>баллов</small></div><button class="wallet-action pink" onclick="go('bonuses')">Подробнее ›</button></div></div>
+
+  <!-- ЕДУ ЗА ПОСЫЛКОЙ -->
+  <div class="wallet pickup-wallet">
+   <div class="wallet-info">
+    <div class="wallet-icon money">🚗</div>
+    <div class="wallet-label">Еду за посылкой</div>
+    <div class="wallet-number">Подготовьте мой заказ</div>
+    <button class="wallet-action red" onclick="requestPickup()">Сообщить офису ›</button>
+   </div>
+  </div>
+
+  <!-- БОНУСЫ -->
+  <div class="wallet">
+   <div class="wallet-icon points">⭐</div>
+   <div class="wallet-info">
+    <div class="wallet-label">Ваши бонусы</div>
+    <div class="wallet-number"><span id="bonus">0</span> <small>баллов</small></div>
+    <button class="wallet-action pink" onclick="go('bonuses')">Подробнее ›</button>
+   </div>
+  </div>
+
  </div>
 
  <div class="section">
@@ -157,13 +199,29 @@ border-radius:0 0 34px 34px
   </div>
  </div>
 
- <div class="vip-banner"><div class="crown">👑</div><div class="vip-content"><div class="vip-caption">Ваш статус лояльности</div><div class="vip-name" id="vipBanner">BRONZE</div><div class="vip-discount">Скидка <span id="vipDiscount">0</span>% ⓘ</div></div><button class="vip-more" onclick="go('bonuses')">Подробнее ›</button></div>
+ <div class="vip-banner">
+  <div class="crown">👑</div>
+  <div class="vip-content">
+   <div class="vip-caption">Ваш статус лояльности</div>
+   <div class="vip-name" id="vipBanner">BRONZE</div>
+   <div class="vip-discount">Скидка <span id="vipDiscount">0</span>% ⓘ</div>
+  </div>
+  <button class="vip-more" onclick="go('bonuses')">Подробнее ›</button>
+ </div>
 
  <div class="quick">
-  <button onclick="go('parcels')"><span class="quick-icon">⌕</span><span class="quick-label">Поиск<br>посылки</span></button>
-  <button onclick="toast('Проверка клиента для сотрудников офиса')"><span class="quick-icon">♟</span><span class="quick-label">Проверить<br>клиента</span></button>
-  <button onclick="go('bonuses')"><span class="quick-icon">🎁</span><span class="quick-label">Реферальная<br>программа</span></button>
-  <button onclick="openSupport()"><span class="quick-icon">🎧</span><span class="quick-label">Поддержка<br>24/7</span></button>
+  <button onclick="go('unknown')">
+   <span class="quick-icon">📦</span>
+   <span class="quick-label">Неизвестные<br>посылки</span>
+  </button>
+  <button onclick="go('bonuses')">
+   <span class="quick-icon">🎁</span>
+   <span class="quick-label">Реферальная<br>программа</span>
+  </button>
+  <button onclick="openSupport()">
+   <span class="quick-icon">🎧</span>
+   <span class="quick-label">Поддержка<br>24/7</span>
+  </button>
  </div>
 
  <div class="section">
@@ -184,6 +242,21 @@ border-radius:0 0 34px 34px
   <button class="filter" onclick="setFilter('issued',this)">Выдано</button>
  </div>
  <div id="parcelList"><div class="empty">Загрузка...</div></div>
+</section>
+
+<!-- UNKNOWN PARCELS PAGE -->
+<section class="page" id="unknownPage">
+ <div class="page-heading">📦 Неизвестные посылки</div>
+ <div class="info-card">
+  <h3>Посылки без привязки к клиенту</h3>
+  <p style="font-size:12px;color:#777;line-height:1.6">
+   Здесь можно проверить посылки, которые пока не привязаны к вашему клиентскому коду.
+  </p>
+ </div>
+ <div id="unknownList">
+  <div class="empty"><div>🔎</div>Загрузка неизвестных посылок...</div>
+ </div>
+ <button onclick="loadUnknownParcels()" style="width:100%;background:#ed1029;color:white;border:0;padding:13px;border-radius:13px;margin-top:10px">🔄 Обновить</button>
 </section>
 
 <section class="page" id="cargoMapPage">
@@ -231,7 +304,11 @@ border-radius:0 0 34px 34px
 <section class="page" id="profilePage">
  <div class="page-heading">👤 Мой профиль</div>
  <div class="info-card" id="profileDetails">Загрузка профиля...</div>
- <div class="info-card"><h3>📍 Адрес получения</h3><p id="warehouseAddress"></p><button onclick="copyWarehouse()" style="width:100%;background:#ed1029;color:white;border:0;padding:13px;border-radius:13px">Скопировать адрес</button></div>
+ <div class="info-card">
+  <h3>📍 Адрес получения</h3>
+  <p id="warehouseAddress"></p>
+  <button onclick="copyWarehouse()" style="width:100%;background:#ed1029;color:white;border:0;padding:13px;border-radius:13px">Скопировать адрес</button>
+ </div>
 </section>
 
 </main>
@@ -246,50 +323,154 @@ border-radius:0 0 34px 34px
 </div></nav>
 
 <div class="modal-bg" id="qrModal" onclick="closeQR(event)">
-<div class="modal"><h3>Мой QR код</h3><p>Покажите QR сотруднику Tez Kargo</p><img id="qrLarge"><div id="qrCodeLabel"></div><button onclick="closeQR()">Закрыть</button></div>
+<div class="modal">
+ <h3>Мой QR код</h3>
+ <p>Покажите QR сотруднику Tez Kargo</p>
+ <img id="qrLarge">
+ <div id="qrCodeLabel"></div>
+ <button onclick="closeQR()">Закрыть</button>
+</div>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
-https://script.google.com/macros/s/AKfycbwVgYyCu8YuPxqhdkOra1F0FfSENe44ys-Ad_wRdQp3CfuR2ISzlWZ4Irt7_IFz3a_2/exec
+const API_URL = "https://script.google.com/macros/s/AKfycbwVgYyCu8YuPxqhdkOra1F0FfSENe44ys-Ad_wRdQp3CfuR2ISzlWZ4Irt7_IFz3a_2/exec";
+
 const tg=window.Telegram?.WebApp;
 if(tg){tg.ready();tg.expand();}
+
 const params=new URLSearchParams(location.search);
 const tg_id=tg?.initDataUnsafe?.user?.id?String(tg.initDataUnsafe.user.id):params.get("tg_id");
 
 let profileData={},allParcels=[],currentFilter="all",mapInstance=null;
 
-function api(url){return fetch(url).then(r=>{if(!r.ok)throw Error("Network error");return r.json();});}
-function toast(m){let e=document.getElementById("toast");e.textContent=m;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2200);}
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function copyText(v){if(!v)return toast("Нет данных");if(navigator.clipboard?.writeText)navigator.clipboard.writeText(String(v)).then(()=>toast("Скопировано")).catch(()=>fallbackCopy(v));else fallbackCopy(v);}
-function fallbackCopy(v){let t=document.createElement("textarea");t.value=v;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();toast("Скопировано");}
+function api(url){
+ return fetch(url).then(r=>{
+  if(!r.ok)throw Error("Network error");
+  return r.json();
+ });
+}
+
+function toast(m){
+ let e=document.getElementById("toast");
+ e.textContent=m;
+ e.classList.add("show");
+ setTimeout(()=>e.classList.remove("show"),2500);
+}
+
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function copyText(v){
+ if(!v)return toast("Нет данных");
+ if(navigator.clipboard?.writeText)
+  navigator.clipboard.writeText(String(v)).then(()=>toast("Скопировано")).catch(()=>fallbackCopy(v));
+ else fallbackCopy(v);
+}
+
+function fallbackCopy(v){
+ let t=document.createElement("textarea");
+ t.value=v;
+ document.body.appendChild(t);
+ t.select();
+ document.execCommand("copy");
+ t.remove();
+ toast("Скопировано");
+}
+
 function copyCode(){copyText(profileData.client_code);}
-function copyWarehouse(){copyText(profileData.address_warehouse||"Токмок, Центральный рынок, рядом с Монолит, ул. Узбекская 6а/2");}
-function openQR(){let c=profileData.client_code;if(!c)return toast("Код не найден");let u="https://quickchart.io/qr?text="+encodeURIComponent(c)+"&size=300";document.getElementById("qrPreview").src=u;document.getElementById("qrLarge").src=u;document.getElementById("qrCodeLabel").textContent=c;document.getElementById("qrModal").classList.add("show");}
-function closeQR(e){if(!e||e.target.id==="qrModal")document.getElementById("qrModal").classList.remove("show");}
-function openSupport(){if(tg?.openTelegramLink)tg.openTelegramLink("https://t.me/Tez_kargo_bot");else window.open("https://t.me/Tez_kargo_bot","_blank");}
-function shareReferral(){let t="Присоединяйтесь к Tez Kargo! Мой код: "+(profileData.client_code||"");let u="https://t.me/share/url?url="+encodeURIComponent("https://t.me/Tez_kargo_bot")+"&text="+encodeURIComponent(t);if(tg?.openTelegramLink)tg.openTelegramLink(u);else window.open(u,"_blank");}
+
+function copyWarehouse(){
+ copyText(profileData.address_warehouse||"Токмок, Центральный рынок, рядом с Монолит, ул. Узбекская 6а/2");
+}
+
+function openQR(){
+ let c=profileData.client_code;
+ if(!c)return toast("Код не найден");
+ let u="https://quickchart.io/qr?text="+encodeURIComponent(c)+"&size=300";
+ document.getElementById("qrPreview").src=u;
+ document.getElementById("qrLarge").src=u;
+ document.getElementById("qrCodeLabel").textContent=c;
+ document.getElementById("qrModal").classList.add("show");
+}
+
+function closeQR(e){
+ if(!e||e.target.id==="qrModal")
+  document.getElementById("qrModal").classList.remove("show");
+}
+
+function openSupport(){
+ if(tg?.openTelegramLink)tg.openTelegramLink("https://t.me/Tez_kargo_bot");
+ else window.open("https://t.me/Tez_kargo_bot","_blank");
+}
+
+function shareReferral(){
+ let t="Присоединяйтесь к Tez Kargo! Мой код: "+(profileData.client_code||"");
+ let u="https://t.me/share/url?url="+encodeURIComponent("https://t.me/Tez_kargo_bot")+"&text="+encodeURIComponent(t);
+ if(tg?.openTelegramLink)tg.openTelegramLink(u);
+ else window.open(u,"_blank");
+}
+
+/* PICKUP REQUEST */
+function requestPickup(){
+ if(!tg_id)return toast("Откройте кабинет через Telegram");
+ if(!profileData.client_code)return toast("Профиль ещё не загружен");
+
+ if(!confirm("Сообщить офису, что вы едете за посылкой?"))return;
+
+ toast("Отправляем запрос...");
+
+ api(API_URL+"?action=pickup_request&tg_id="+encodeURIComponent(tg_id))
+ .then(d=>{
+  if(d.status==="ok"){
+   toast("Офис получил уведомление! 🚗");
+  }else{
+   toast(d.message||"Не удалось отправить уведомление");
+  }
+ })
+ .catch(e=>{
+  console.error(e);
+  toast("Ошибка отправки. Попробуйте позже");
+ });
+}
 
 function go(page,button){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(page+"Page").classList.add("active");
+ const target=document.getElementById(page+"Page");
+ if(!target)return;
+ target.classList.add("active");
+
  document.querySelectorAll(".nav").forEach(b=>b.classList.remove("active"));
+
  if(button)button.classList.add("active");
- else{let i={home:0,parcels:1,bonuses:2,statistics:3,profile:4}[page];if(i!==undefined)document.querySelectorAll(".nav")[i].classList.add("active");}
+ else{
+  let i={home:0,parcels:1,bonuses:2,statistics:3,profile:4}[page];
+  if(i!==undefined)document.querySelectorAll(".nav")[i].classList.add("active");
+ }
+
  if(page==="cargoMap")setTimeout(initMap,200);
+ if(page==="unknown")loadUnknownParcels();
 }
-function openParcelFilter(f){currentFilter=f;go("parcels");renderParcels();}
+
+function openParcelFilter(f){
+ currentFilter=f;
+ go("parcels");
+ renderParcels();
+}
 
 function loadProfile(){
  if(!tg_id)return toast("Откройте кабинет через Telegram");
- api(API_URL+"?action=profile&tg_id="+encodeURIComponent(tg_id)).then(d=>{
+
+ api(API_URL+"?action=profile&tg_id="+encodeURIComponent(tg_id))
+ .then(d=>{
   if(d.status!=="ok")throw Error("Profile not found");
   profileData=d;
+
   let l=d.referral_level||"Bronze",b=d.referral_bonus??0;
+
   document.getElementById("userName").textContent=d.name||"Клиент";
   document.getElementById("clientCode").textContent=d.client_code||"---";
-  document.getElementById("balance").textContent=d.balance??0;
   document.getElementById("bonus").textContent=b;
   document.getElementById("bonusPage").textContent=b;
   document.getElementById("userLevel").textContent=l+" клиент";
@@ -300,73 +481,215 @@ function loadProfile(){
   document.getElementById("bonusLevel").textContent=l;
   document.getElementById("bonusDiscount").textContent=(d.discount_percent??0)+"%";
   document.getElementById("warehouseAddress").textContent=d.address_warehouse||"Токмок, Центральный рынок, рядом с Монолит, ул. Узбекская 6а/2";
+
   document.getElementById("profileDetails").innerHTML=`
   <div class="info-row"><span>Имя</span><b>${esc(d.name||"-")}</b></div>
   <div class="info-row"><span>Телефон</span><b>${esc(d.phone||"-")}</b></div>
   <div class="info-row"><span>Код клиента</span><b>${esc(d.client_code||"-")}</b></div>
-  <div class="info-row"><span>Баланс</span><b>${esc(d.balance??0)} сом</b></div>
   <div class="info-row"><span>Бонусы</span><b>${esc(b)}</b></div>
   <div class="info-row"><span>Уровень</span><b>${esc(l)}</b></div>
   <div class="info-row"><span>Скидка</span><b>${esc(d.discount_percent??0)}%</b></div>`;
- }).catch(e=>{console.error(e);toast("Не удалось загрузить профиль");});
+ })
+ .catch(e=>{
+  console.error(e);
+  toast("Не удалось загрузить профиль");
+ });
 }
 
-function norm(s){s=String(s||"").toLowerCase().trim();if(s.includes("выдан")||s==="issued")return"issued";if(s.includes("офис")||s==="office")return"office";if(s.includes("китай")||s==="china")return"china";if(s.includes("пут")||s==="way"||s.includes("дорог"))return"way";return s;}
+function norm(s){
+ s=String(s||"").toLowerCase().trim();
+ if(s.includes("выдан")||s==="issued")return"issued";
+ if(s.includes("офис")||s==="office")return"office";
+ if(s.includes("китай")||s==="china")return"china";
+ if(s.includes("пут")||s==="way"||s.includes("дорог"))return"way";
+ return s;
+}
+
 function status(p){return norm(p.status||p.статус||"");}
 function track(p){return p.track||p.трек||p.track_code||"Без трек-кода";}
+
 function loadParcels(){
  if(!tg_id)return;
- api(API_URL+"?action=all&tg_id="+encodeURIComponent(tg_id)).then(d=>{
+
+ api(API_URL+"?action=all&tg_id="+encodeURIComponent(tg_id))
+ .then(d=>{
   let c=d.china||[],w=d.way||[],o=d.office||[],i=d.выдан||d.issued||[];
-  allParcels=[...c.map(p=>({...p,status:"china"})),...w.map(p=>({...p,status:"way"})),...o.map(p=>({...p,status:"office"})),...i.map(p=>({...p,status:"issued"}))];
-  txt("chinaCount",c.length);txt("wayCount",w.length);txt("officeCount",o.length);txt("issuedCount",i.length);
-  txt("statTotal",allParcels.length);txt("statChina",c.length);txt("statWay",w.length);txt("statOffice",o.length);txt("statIssued",i.length);
-  renderParcels();renderMapParcelList();
- }).catch(e=>{console.error(e);document.getElementById("parcelList").innerHTML='<div class="empty">Не удалось загрузить посылки</div>';});
+
+  allParcels=[
+   ...c.map(p=>({...p,status:"china"})),
+   ...w.map(p=>({...p,status:"way"})),
+   ...o.map(p=>({...p,status:"office"})),
+   ...i.map(p=>({...p,status:"issued"}))
+  ];
+
+  txt("chinaCount",c.length);
+  txt("wayCount",w.length);
+  txt("officeCount",o.length);
+  txt("issuedCount",i.length);
+
+  txt("statTotal",allParcels.length);
+  txt("statChina",c.length);
+  txt("statWay",w.length);
+  txt("statOffice",o.length);
+  txt("statIssued",i.length);
+
+  renderParcels();
+  renderMapParcelList();
+ })
+ .catch(e=>{
+  console.error(e);
+  document.getElementById("parcelList").innerHTML='<div class="empty">Не удалось загрузить посылки</div>';
+ });
 }
+
 function txt(id,v){document.getElementById(id).textContent=v;}
-function setFilter(f,b){currentFilter=f;document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderParcels();}
-function statusName(s){return{china:"В Китае",way:"В пути",office:"В офисе",issued:"Выдано"}[s]||"Неизвестно";}
+
+function setFilter(f,b){
+ currentFilter=f;
+ document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");
+ renderParcels();
+}
+
+function statusName(s){
+ return{china:"В Китае",way:"В пути",office:"В офисе",issued:"Выдано"}[s]||"Неизвестно";
+}
+
 function renderParcels(){
  let q=(document.getElementById("parcelSearch")?.value||"").toLowerCase();
  let items=allParcels.filter(p=>(currentFilter==="all"||status(p)===currentFilter)&&track(p).toLowerCase().includes(q));
  let el=document.getElementById("parcelList");
- if(!items.length){el.innerHTML='<div class="empty"><div>📦</div>Посылок не найдено</div>';return;}
- el.innerHTML=items.map(p=>`<div class="parcel-card"><div class="parcel-top"><div class="track">${esc(track(p))}</div><div class="status ${esc(status(p))}">${statusName(status(p))}</div></div><div class="parcel-meta"><span>📅 ${esc(p.date_sent||p.дата_отправлена||p.date_arrived||"-")}</span><b>${esc(p.price??p.цена??p.total_sum??"-")} сом</b></div></div>`).join("");
+
+ if(!items.length){
+  el.innerHTML='<div class="empty"><div>📦</div>Посылок не найдено</div>';
+  return;
+ }
+
+ el.innerHTML=items.map(p=>`
+  <div class="parcel-card">
+   <div class="parcel-top">
+    <div class="track">${esc(track(p))}</div>
+    <div class="status ${esc(status(p))}">${statusName(status(p))}</div>
+   </div>
+   <div class="parcel-meta">
+    <span>📅 ${esc(p.date_sent||p.дата_отправлена||p.date_arrived||"-")}</span>
+    <b>${esc(p.price??p.цена??p.total_sum??"-")} сом</b>
+   </div>
+  </div>`).join("");
 }
+
 function renderMapParcelList(){
  let el=document.getElementById("mapParcelList");
- if(!allParcels.length){el.innerHTML='<div class="empty">Посылок пока нет</div>';return;}
- el.innerHTML=allParcels.filter(p=>status(p)!=="issued").map(p=>`<div class="parcel-card"><div class="parcel-top"><div class="track">${esc(track(p))}</div><div class="status ${esc(status(p))}">${statusName(status(p))}</div></div><div class="parcel-meta"><span>Маршрут: Китай → Токмок</span><b>${status(p)==="office"?"Прибыла":status(p)==="china"?"Китай":"В пути"}</b></div></div>`).join("")||'<div class="empty">Активных грузов нет</div>';
+
+ if(!allParcels.length){
+  el.innerHTML='<div class="empty">Посылок пока нет</div>';
+  return;
+ }
+
+ el.innerHTML=allParcels.filter(p=>status(p)!=="issued").map(p=>`
+  <div class="parcel-card">
+   <div class="parcel-top">
+    <div class="track">${esc(track(p))}</div>
+    <div class="status ${esc(status(p))}">${statusName(status(p))}</div>
+   </div>
+   <div class="parcel-meta">
+    <span>Маршрут: Китай → Токмок</span>
+    <b>${status(p)==="office"?"Прибыла":status(p)==="china"?"Китай":"В пути"}</b>
+   </div>
+  </div>`).join("")||'<div class="empty">Активных грузов нет</div>';
+}
+
+/* UNKNOWN PARCELS
+   API action unknown_parcels must be implemented in Apps Script.
+*/
+function loadUnknownParcels(){
+ let el=document.getElementById("unknownList");
+
+ if(!tg_id){
+  el.innerHTML='<div class="empty">Откройте кабинет через Telegram</div>';
+  return;
+ }
+
+ el.innerHTML='<div class="empty"><div>🔎</div>Загрузка...</div>';
+
+ api(API_URL+"?action=unknown_parcels&tg_id="+encodeURIComponent(tg_id))
+ .then(d=>{
+  if(d.status!=="ok")throw Error("Unknown parcels API error");
+
+  let list=d.parcels||d.unknown||[];
+
+  if(!list.length){
+   el.innerHTML='<div class="empty"><div>📦</div>Неизвестных посылок нет</div>';
+   return;
+  }
+
+  el.innerHTML=list.map(p=>`
+   <div class="parcel-card">
+    <div class="parcel-top">
+     <div class="track">${esc(track(p))}</div>
+     <div class="status way">Не привязана</div>
+    </div>
+    <div class="parcel-meta">
+     <span>📅 ${esc(p.date_arrived||p.date_sent||"-")}</span>
+     <b>${esc(p.price??p.total_sum??"-")} сом</b>
+    </div>
+   </div>`).join("");
+ })
+ .catch(e=>{
+  console.error(e);
+  el.innerHTML='<div class="empty"><div>⚠️</div>Функция пока не подключена к API</div>';
+ });
 }
 
 function initMap(){
  if(mapInstance||!window.L)return;
+
  mapInstance=L.map("map").setView([35,105],3);
- L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(mapInstance);
+
+ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+  attribution:"© OpenStreetMap"
+ }).addTo(mapInstance);
+
  const china=[23.1291,113.2644],bishkek=[42.8746,74.5698],tokmok=[42.8419,75.3015];
+
  L.marker(china).addTo(mapInstance).bindPopup("<b>🇨🇳 Китай</b><br>Склад отправки");
  L.marker(bishkek).addTo(mapInstance).bindPopup("<b>🇰🇬 Бишкек</b><br>Логистический маршрут");
  L.marker(tokmok).addTo(mapInstance).bindPopup("<b>📍 Токмок</b><br>Пункт получения");
- L.polyline([china,bishkek,tokmok],{color:"#e50929",weight:5,dashArray:"8 8"}).addTo(mapInstance);
+
+ L.polyline([china,bishkek,tokmok],{
+  color:"#e50929",weight:5,dashArray:"8 8"
+ }).addTo(mapInstance);
+
  allParcels.filter(p=>status(p)!=="issued").forEach(p=>{
   let s=status(p),point=s==="china"?china:s==="office"?tokmok:bishkek;
   let color=s==="china"?"#e50929":s==="office"?"#13a34a":"#176bda";
   let marker=L.circleMarker(point,{radius:7,color:color,fillColor:color,fillOpacity:.9}).addTo(mapInstance);
   marker.bindPopup("<b>Посылка: "+esc(track(p))+"</b><br>"+statusName(s));
  });
+
  mapInstance.fitBounds([china,bishkek,tokmok],{padding:[25,25]});
 }
+
 function showReferrals(){
  if(!tg_id)return;
- api(API_URL+"?action=referrals&tg_id="+encodeURIComponent(tg_id)).then(d=>{
+
+ api(API_URL+"?action=referrals&tg_id="+encodeURIComponent(tg_id))
+ .then(d=>{
   if(d.status!=="ok")throw Error("Referrals error");
+
   let a=(d.referrals||[]).map((r,i)=>(i+1)+". "+(r.name||"Клиент")+" — "+(r.client_code||""));
+
   alert("Приглашённые друзья: "+(d.count??a.length)+"\n\n"+(a.length?a.join("\n"):"Пока друзей нет"));
- }).catch(e=>toast("Не удалось загрузить друзей"));
+ })
+ .catch(e=>toast("Не удалось загрузить друзей"));
 }
-if(tg_id){loadProfile();loadParcels();}
-else toast("Откройте кабинет через Telegram");
+
+if(tg_id){
+ loadProfile();
+ loadParcels();
+}else{
+ toast("Откройте кабинет через Telegram");
+}
 </script>
 </body>
 </html>
