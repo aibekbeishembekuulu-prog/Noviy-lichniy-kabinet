@@ -219,9 +219,9 @@ min-height:130px;padding:15px;
    <span class="quick-label">Реферальная<br>программа</span>
   </button>
   <button onclick="openSupport()">
-   <span class="quick-icon">🎧</span>
-   <span class="quick-label">Поддержка<br>24/7</span>
-  </button>
+   <span class="quick-icon" style="color:#25D366">🟢</span>
+   <span class="quick-label">Написать<br>менеджеру</span>
+</button>
  </div>
 
  <div class="section">
@@ -484,8 +484,16 @@ function closeQR(e){
 }
 
 function openSupport(){
- if(tg?.openTelegramLink)tg.openTelegramLink("https://t.me/Tez_kargo_bot");
- else window.open("https://t.me/Tez_kargo_bot","_blank");
+
+  const whatsappUrl =
+    "https://wa.me/message/BYH4RBQ6BZRTO1";
+
+  if(tg?.openLink){
+    tg.openLink(whatsappUrl);
+  }else{
+    window.open(whatsappUrl, "_blank");
+  }
+
 }
 
 function shareReferral(){
