@@ -147,7 +147,7 @@ min-height:130px;padding:15px;
    <div><div class="brand-title">Tez Kargo</div><div class="brand-sub">Быстрая доставка из Китая</div></div>
   </div>
   <div>
-   <button class="top-icon" onclick="toast('Уведомления')">♧</button>
+   <button class="top-icon" onclick="openNotifications()">🔔</button>
    <button class="top-icon" onclick="go('profile')">⚙</button>
   </div>
  </div>
@@ -336,7 +336,32 @@ min-height:130px;padding:15px;
 </div>
 </div>
 <div class="toast" id="toast"></div>
+<!-- NOTIFICATION SETTINGS -->
+<div class="modal-bg" id="notificationModal">
+ <div class="modal" style="max-width:380px;text-align:left">
 
+  <h3 style="text-align:center">🔔 Уведомления</h3>
+
+  <p>Кайсы билдирүүлөрдү алгыңыз келерин тандаңыз.</p>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #eee">
+   <b>🇨🇳 Товар Кытайга келгенде</b>
+   <input type="checkbox" id="notifyChina">
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:15px 0">
+   <b>🚚 Товар жолго чыкканда</b>
+   <input type="checkbox" id="notifyWay">
+  </div>
+
+  <button onclick="saveNotifications()">💾 Сактоо</button>
+
+  <button onclick="closeNotifications()" style="background:#eee;color:#222">
+   Жабуу
+  </button>
+
+ </div>
+</div>
 <script>
 // ЭСКИ API — иштеп жаткан жеке кабинет
 const API_URL = "https://script.google.com/macros/s/AKfycbwVgYyCu8YuPxqhdkOra1F0FfSENe44ys-Ad_wRdQp3CfuR2ISzlWZ4Irt7_IFz3a_2/exec";
@@ -509,7 +534,88 @@ function shareReferral(){
 
 /* PICKUP REQUEST */
 function requestPickup(){
+/* NOTIFICATION SETTINGS */
 
+function openNotifications(){
+
+ if(!tg_id){
+  return toast("Откройте кабинет через Telegram");
+ }
+
+ document.getElementById("notificationModal").classList.add("show");
+
+ toast("Настройки загружаются...");
+
+ addonApi(
+  ADDON_API_URL+
+  "?action=notification_settings&tg_id="+
+  encodeURIComponent(tg_id)
+ )
+ .then(function(d){
+
+  if(d.success!==true){
+   throw Error(d.error||"Настройки не загружены");
+  }
+
+  document.getElementById("notifyChina").checked=d.china;
+  document.getElementById("notifyWay").checked=d.way;
+
+ })
+ .catch(function(e){
+
+  console.error("NOTIFICATION LOAD:",e);
+  toast("Настройки загрузить не удалось");
+
+ });
+
+}
+
+function closeNotifications(){
+
+ document.getElementById("notificationModal").classList.remove("show");
+
+}
+
+function saveNotifications(){
+
+ if(!tg_id){
+  return toast("Telegram ID найден жок");
+ }
+
+ var china=document.getElementById("notifyChina").checked;
+ var way=document.getElementById("notifyWay").checked;
+
+ toast("Сохраняем настройки...");
+
+ addonApi(
+  ADDON_API_URL+
+  "?action=save_notification_settings"+
+  "&tg_id="+encodeURIComponent(tg_id)+
+  "&china="+encodeURIComponent(china)+
+  "&way="+encodeURIComponent(way)
+ )
+ .then(function(d){
+
+  if(d.success===true){
+
+   toast("Настройки сохранены ✅");
+   closeNotifications();
+
+  }else{
+
+   toast(d.error||"Ошибка сохранения");
+
+  }
+
+ })
+ .catch(function(e){
+
+  console.error("NOTIFICATION SAVE:",e);
+  toast("Не удалось сохранить настройки");
+
+ });
+
+}
   if(!tg_id){
     return toast("Откройте кабинет через Telegram");
   }
