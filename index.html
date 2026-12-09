@@ -531,91 +531,9 @@ function shareReferral(){
  if(tg?.openTelegramLink)tg.openTelegramLink(u);
  else window.open(u,"_blank");
 }
-
 /* PICKUP REQUEST */
 function requestPickup(){
-/* NOTIFICATION SETTINGS */
 
-function openNotifications(){
-
- if(!tg_id){
-  return toast("Откройте кабинет через Telegram");
- }
-
- document.getElementById("notificationModal").classList.add("show");
-
- toast("Настройки загружаются...");
-
- addonApi(
-  ADDON_API_URL+
-  "?action=notification_settings&tg_id="+
-  encodeURIComponent(tg_id)
- )
- .then(function(d){
-
-  if(d.success!==true){
-   throw Error(d.error||"Настройки не загружены");
-  }
-
-  document.getElementById("notifyChina").checked=d.china;
-  document.getElementById("notifyWay").checked=d.way;
-
- })
- .catch(function(e){
-
-  console.error("NOTIFICATION LOAD:",e);
-  toast("Настройки загрузить не удалось");
-
- });
-
-}
-
-function closeNotifications(){
-
- document.getElementById("notificationModal").classList.remove("show");
-
-}
-
-function saveNotifications(){
-
- if(!tg_id){
-  return toast("Telegram ID найден жок");
- }
-
- var china=document.getElementById("notifyChina").checked;
- var way=document.getElementById("notifyWay").checked;
-
- toast("Сохраняем настройки...");
-
- addonApi(
-  ADDON_API_URL+
-  "?action=save_notification_settings"+
-  "&tg_id="+encodeURIComponent(tg_id)+
-  "&china="+encodeURIComponent(china)+
-  "&way="+encodeURIComponent(way)
- )
- .then(function(d){
-
-  if(d.success===true){
-
-   toast("Настройки сохранены ✅");
-   closeNotifications();
-
-  }else{
-
-   toast(d.error||"Ошибка сохранения");
-
-  }
-
- })
- .catch(function(e){
-
-  console.error("NOTIFICATION SAVE:",e);
-  toast("Не удалось сохранить настройки");
-
- });
-
-}
   if(!tg_id){
     return toast("Откройте кабинет через Telegram");
   }
@@ -650,6 +568,93 @@ function saveNotifications(){
     console.error("PICKUP ERROR:", error);
     toast("Ката: " + error.message);
   });
+
+}
+
+
+/* NOTIFICATION SETTINGS */
+
+function openNotifications(){
+
+  if(!tg_id){
+    return toast("Откройте кабинет через Telegram");
+  }
+
+  document.getElementById("notificationModal").classList.add("show");
+
+  toast("Настройки загружаются...");
+
+  addonApi(
+    ADDON_API_URL +
+    "?action=notification_settings&tg_id=" +
+    encodeURIComponent(tg_id)
+  )
+  .then(function(d){
+
+    if(d.success !== true){
+      throw Error(d.error || "Настройки не загружены");
+    }
+
+    document.getElementById("notifyChina").checked = d.china;
+    document.getElementById("notifyWay").checked = d.way;
+
+  })
+  .catch(function(e){
+
+    console.error("NOTIFICATION LOAD:", e);
+    toast("Настройки загрузить не удалось");
+
+  });
+
+}
+
+
+function closeNotifications(){
+
+  document.getElementById("notificationModal").classList.remove("show");
+
+}
+
+
+function saveNotifications(){
+
+  if(!tg_id){
+    return toast("Telegram ID найден жок");
+  }
+
+  var china = document.getElementById("notifyChina").checked;
+  var way = document.getElementById("notifyWay").checked;
+
+  toast("Сохраняем настройки...");
+
+  addonApi(
+    ADDON_API_URL +
+    "?action=save_notification_settings" +
+    "&tg_id=" + encodeURIComponent(tg_id) +
+    "&china=" + encodeURIComponent(china) +
+    "&way=" + encodeURIComponent(way)
+  )
+  .then(function(d){
+
+    if(d.success === true){
+
+      toast("Настройки сохранены ✅");
+      closeNotifications();
+
+    }else{
+
+      toast(d.error || "Ошибка сохранения");
+
+    }
+
+  })
+  .catch(function(e){
+
+    console.error("NOTIFICATION SAVE:", e);
+    toast("Не удалось сохранить настройки");
+
+  });
+
 }
 function go(page,button){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
