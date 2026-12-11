@@ -1058,8 +1058,7 @@ onclick="copyAddress()">
         Сообщите нам заранее, что вы направляетесь за посылкой.
         Мы подготовим ваш заказ к выдаче.
     </div>
-    <button class="pickup-btn"
-        onclick="alert('Баскыч иштеп жатат!')">
+    <button class="pickup-btn" onclick="requestPickup()">
     🚗 Я еду за посылкой
 </button>
 </div>
@@ -3551,47 +3550,22 @@ function showReferrals(){
 
 /* 🚗 ЕДУ ЗА ПОСЫЛКОЙ */
 
-function requestPickup(){
+function requestPickup() {
 
-    if(!tg_id){
-        return toast("Откройте кабинет через Telegram");
-    }
+    alert("1. Функция иштеп баштады");
 
-    if(!confirm("Сообщить сотрудникам, что вы едете за посылкой?")){
+    var userTgId = getTG();
+
+    alert("2. Telegram ID: " + userTgId);
+
+    if (!userTgId) {
+        alert("Telegram ID табылган жок!");
         return;
     }
 
-    toast("Отправляем запрос...");
+    alert("3. Telegram ID табылды. API текшерүүгө даярбыз.");
 
-    const callbackName = "pickupCallback_" + Date.now();
-
-    window[callbackName] = function(result){
-
-        delete window[callbackName];
-
-        if(result.success){
-            toast("✅ Сотрудники уведомлены! Ждём вас.");
-        }else{
-            toast("❌ " + (result.error || "Ошибка отправки"));
-        }
-    };
-
-    const script = document.createElement("script");
-
-    script.src =
-        ADDON_API_URL +
-        "?action=pickup_request" +
-        "&tg_id=" + encodeURIComponent(tg_id) +
-        "&callback=" + callbackName;
-
-    script.onerror = function(){
-        delete window[callbackName];
-        toast("❌ Не удалось связаться с сервером");
-    };
-
-    document.body.appendChild(script);
 }
-
 </script>
 
 </body>
