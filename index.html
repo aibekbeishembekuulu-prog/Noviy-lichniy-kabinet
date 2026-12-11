@@ -890,6 +890,60 @@ body{
     font-weight:900;
     margin-top:12px;
 }   
+/* 📦 MODAL — НЕТ ПОСЫЛОК */
+.pickup-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0,0,0,.65);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.pickup-modal.show {
+    display: flex;
+}
+
+.pickup-modal-box {
+    width: 100%;
+    max-width: 340px;
+    background: #fff;
+    border-radius: 22px;
+    padding: 28px 22px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(0,0,0,.25);
+}
+
+.pickup-modal-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.pickup-modal-box h3 {
+    font-size: 20px;
+    margin: 0 0 12px;
+    color: #222;
+}
+
+.pickup-modal-box p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.pickup-modal-box button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px;
+    border: none;
+    border-radius: 13px;
+    background: #ff3b4d;
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+}
 </style></head><body><div class="app">
 
 <!-- HEADER -->
@@ -965,6 +1019,14 @@ onclick="showPage('parcels')">
 class="success">
 </div><div id="error"
 class="error-box">
+</div><!-- ПОСЫЛОК НЕТ — MODAL -->
+<div id="noParcelModal" class="pickup-modal">
+    <div class="pickup-modal-box">
+        <div class="pickup-modal-icon">📦</div>
+        <h3>У вас нет посылок в офисе</h3>
+        <p>На данный момент в офисе нет ваших посылок.</p>
+        <button onclick="closeNoParcelModal()">Понятно</button>
+    </div>
 </div><div id="debug"
 class="debug-box">
 </div><!-- HOME --><div id="home"
@@ -3622,6 +3684,6 @@ function requestPickup(){
 
     });
 }
-
+</script>
 </body>
 </html>
