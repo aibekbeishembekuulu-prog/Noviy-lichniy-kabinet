@@ -3547,23 +3547,61 @@ function showReferrals(){
 
 }
 
+/* 🚗 TEZ KARGO — ЕДУ ЗА ПОСЫЛКОЙ */
 
-/* 🚗 ЕДУ ЗА ПОСЫЛКОЙ */
-
-function requestPickup() {
-
-    alert("1. Функция иштеп баштады");
+function requestPickup(){
 
     var userTgId = getTG();
 
-    alert("2. Telegram ID: " + userTgId);
-
-    if (!userTgId) {
-        alert("Telegram ID табылган жок!");
+    if(!userTgId){
+        showError("⚠️ Откройте кабинет через Telegram.");
         return;
     }
 
-    alert("3. Telegram ID табылды. API текшерүүгө даярбыз.");
+    if(!confirm("Сообщить сотрудникам, что вы едете за посылкой?")){
+        return;
+    }
+
+    showSuccess("⏳ Отправляем запрос...");
+
+    var callbackName =
+        "pickupCallback_" + Date.now();
+
+    window[callbackName] = function(result){
+
+        delete window[callbackName];
+
+        if(result.success){
+
+            showSuccess("✅ Сотрудники уведомлены!");
+
+        }else{
+
+            showError(
+                result.error || "Ошибка отправки запроса"
+            );
+
+        }
+
+    };
+
+    var script = document.createElement("script");
+
+    script.src =
+        ADDON_API_URL +
+        "?action=pickup_request" +
+        "&tg_id=" + encodeURIComponent(userTgId) +
+        "&callback=" + callbackName;
+
+    script.onerror = function(){
+
+        delete window[callbackName];
+
+        showError("❌ Ошибка соединения с сервером.");
+
+    };
+
+    document.body.appendChild(script);
 
 }
 </script>
