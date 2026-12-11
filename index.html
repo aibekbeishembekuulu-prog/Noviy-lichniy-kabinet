@@ -3564,23 +3564,20 @@ function requestPickup(){
 
     showSuccess("⏳ Отправляем запрос...");
 
-    var callbackName =
-        "pickupCallback_" + Date.now();
+    var callbackName = "pickupCallback_" + Date.now();
 
     window[callbackName] = function(result){
 
         delete window[callbackName];
 
-        if(result.success){
-
+        if(result && result.success){
             showSuccess("✅ Сотрудники уведомлены!");
-
         }else{
-
             showError(
-                result.error || "Ошибка отправки запроса"
+                result && result.error
+                ? result.error
+                : "Ошибка отправки запроса"
             );
-
         }
 
     };
@@ -3594,15 +3591,11 @@ function requestPickup(){
         "&callback=" + callbackName;
 
     script.onerror = function(){
-
         delete window[callbackName];
-
         showError("❌ Ошибка соединения с сервером.");
-
     };
 
     document.body.appendChild(script);
-
 }
 </script>
 
