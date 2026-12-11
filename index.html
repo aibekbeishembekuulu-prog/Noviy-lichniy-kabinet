@@ -3546,7 +3546,6 @@ function showReferrals(){
    });
 
 }
-
 /* 🚗 TEZ KARGO — ЕДУ ЗА ПОСЫЛКОЙ */
 
 function requestPickup(){
@@ -3554,69 +3553,75 @@ function requestPickup(){
     var userTgId = getTG();
 
     if(!userTgId){
-        showError("⚠️ Откройте кабинет через Telegram.");
+        showError("Откройте кабинет через Telegram");
         return;
     }
 
-    if(!confirm("Сообщить сотрудникам, что вы едете за посылкой?")){
-        return;
+    showSuccess("⏳ Проверяем ваши посылки...");
+
+    function apiRequest(action, callback){
+
+        var callbackName = "pickup_" + Date.now() + "_" + Math.floor(Math.random()*10000);
+
+        window[callbackName] = function(result){
+            delete window[callbackName];
+            callback(result);
+        };
+
+        var script = document.createElement("script");
+
+        script.src =
+            ADDON_API_URL +
+            "?action=" + action +
+            "&tg_id=" + encodeURIComponent(userTgId) +
+            "&callback=" + callbackName;
+
+        script.onerror = function(){
+            delete window[callbackName];
+            showError("Ошибка соединения с сервером");
+        };
+
+        document.body.appendChild(script);
     }
 
-    showSuccess("⏳ Отправляем запрос...");
+    // 1. АЛГАЧ ПОСЫЛКАНЫ ТЕКШЕРҮҮ
+    apiRequest("pickup_check", function(result){
 
-    var callbackName = "pickupCallback_" + Date.now();
+        if(!result || !result.success){
 
-    window[callbackName] = function(result){
+            if(result && result.error === "Офисте посылка жок"){
+                openNoParcelModal();
+            }else{
+                showError(result && result.error ? result.error : "Ошибка проверки");
+            }
 
-        delete window[callbackName];
-
-        if(result && result.success){
-            showSuccess("✅ Сотрудники уведомлены!");
-        }else{
-            showError(
-                result && result.error
-                ? result.error
-                : "Ошибка отправки запроса"
-            );
+            return;
         }
 
-    };
+        // 2. ПОСЫЛКА БАР БОЛСО ГАНА ЫРАСТОО
+        if(!confirm("Сообщить сотрудникам, что вы едете за посылкой?")){
+            return;
+        }
 
-    var script = document.createElement("script");
+        showSuccess("⏳ Отправляем запрос...");
 
-    script.src =
-        ADDON_API_URL +
-        "?action=pickup_request" +
-        "&tg_id=" + encodeURIComponent(userTgId) +
-        "&callback=" + callbackName;
+        // 3. АДМИНГЕ БИЛДИРҮҮ ЖӨНӨТҮҮ
+        apiRequest("pickup_request", function(sendResult){
 
-    script.onerror = function(){
-        delete window[callbackName];
-        showError("❌ Ошибка соединения с сервером.");
-    };
+            if(sendResult && sendResult.success){
+                showSuccess("✅ Сотрудники уведомлены!");
+            }else{
+                showError(
+                    sendResult && sendResult.error
+                    ? sendResult.error
+                    : "Ошибка отправки запроса"
+                );
+            }
 
-    document.body.appendChild(script);
+        });
+
+    });
 }
-</script>
-
-<!-- 📦 ПОСЫЛОК НЕТ — MODAL -->
-<div id="noParcelModal" class="pickup-modal">
-  <div class="pickup-modal-box">
-    <div class="pickup-modal-icon">📦</div>
-
-    <h3>Посылок пока нет</h3>
-
-    <p>У вас пока нет посылок в офисе.</p>
-
-    <p class="pickup-modal-small">
-      Когда посылки поступят, вы сможете забрать их.
-    </p>
-
-    <button onclick="closeNoParcelModal()">
-      Понятно
-    </button>
-  </div>
-</div>
 
 </body>
 </html>
