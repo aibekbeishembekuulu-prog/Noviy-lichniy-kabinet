@@ -1,77 +1,3414 @@
-﻿<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#e50929">
-<title>Tez Kargo — Premium кабинет</title>
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport"
+content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>Tez Kargo — Личный кабинет</title>
+
+<link
+rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<script
+src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 <style>
-:root{--red:#e50929;--red2:#bd001c;--ink:#17191f;--muted:#858995;--bg:#f4f6f9;--line:#e9ecf1;--green:#18a566;--blue:#3678e8;--gold:#e9a51b;--r:22px}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;padding-bottom:90px}button,input{font:inherit}button{cursor:pointer}.app{max-width:560px;margin:auto;min-height:100vh;background:var(--bg)}
-.header{background:#fff;padding:17px 17px 15px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:500}
-.top{display:flex;align-items:center;gap:12px}.menu-trigger,.top-icon{width:43px;height:43px;border:1px solid var(--line);background:#fff;border-radius:15px;color:var(--ink);font-size:21px;display:grid;place-items:center}.brand{display:flex;align-items:center;gap:9px;flex:1}.logo{width:40px;height:40px;object-fit:contain;border-radius:12px}.brand-title{font-size:21px;font-weight:950;letter-spacing:-.7px}.tez{color:var(--red)}.brand-sub{font-size:10px;color:var(--muted);margin-top:3px}.header-actions{display:flex;gap:5px}.user-strip{display:flex;align-items:center;gap:12px;margin-top:15px;padding:12px 13px;background:#f8f9fb;border:1px solid var(--line);border-radius:20px}.avatar{width:49px;height:49px;border-radius:17px;background:#ffe5e9;color:var(--red);display:grid;place-items:center;font-size:26px}.user-info{flex:1;min-width:0}.user-name{font-size:16px;font-weight:850;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vip-line{font-size:11px;color:#a46d00;font-weight:700;margin:4px 0}.client-code{font-size:11px;color:var(--muted)}.client-code b{color:var(--ink);font-size:13px}.copy-mini{border:0;background:none;color:var(--red)}.qr-small{background:#fff;border:1px solid var(--line);border-radius:13px;padding:5px;width:61px;text-align:center}.qr-small img{width:45px;height:45px;display:block}.qr-small span{font-size:9px;font-weight:800}
-.content{padding:15px 13px}.page{display:none}.page.active{display:block}.hero{background:linear-gradient(125deg,#f20d31,#b9001b);color:#fff;border-radius:27px;padding:21px 18px;display:flex;align-items:center;gap:11px;position:relative;overflow:hidden;box-shadow:0 12px 25px #e5092925}.hero:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:#ffffff12;right:-50px;top:-65px}.hero-icon{font-size:39px}.hero-copy{flex:1;min-width:0;position:relative;z-index:1}.hero-title{font-size:18px;font-weight:900;line-height:1.25}.hero-sub{font-size:11px;color:#ffe0e6;margin-top:6px}.hero button{position:relative;z-index:1;border:0;background:#fff;color:var(--red2);padding:11px 12px;border-radius:14px;font-size:11px;font-weight:850;white-space:nowrap}
-.wallets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.wallet{background:#fff;border:1px solid var(--line);border-radius:21px;padding:14px 12px;min-height:118px;display:flex;align-items:center;gap:9px;box-shadow:0 5px 15px #11100004}.wallet-icon{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;font-size:23px;flex-shrink:0}.money{background:#ffe5eb}.points{background:#fff1d9}.wallet-info{min-width:0}.wallet-label{font-size:11px;color:var(--muted)}.wallet-number{font-size:21px;font-weight:900;margin-top:5px;white-space:nowrap}.wallet-number small{font-size:10px}.wallet-action{border:0;border-radius:30px;padding:8px 10px;margin-top:8px;font-size:10px;font-weight:800}.red{background:var(--red);color:#fff}.pink{background:#ffe5ea;color:#a6001a}.pickup-wallet{background:linear-gradient(135deg,#fff,#fff0f3);border-color:#ffd7df}.pickup-wallet .wallet-info{width:100%}.pickup-wallet .wallet-number{font-size:13px;white-space:normal;line-height:1.4}.pickup-wallet .wallet-action{width:100%;padding:10px}
-.section,.info-card,.map-card{background:#fff;border:1px solid var(--line);border-radius:23px;padding:16px 13px;margin-top:14px;box-shadow:0 5px 15px #11100004}.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}.section-title h2{font-size:16px;margin:0;font-weight:900}.section-title button{border:0;background:transparent;color:var(--red);font-size:11px;font-weight:800}.parcel-stats{display:grid;grid-template-columns:repeat(4,1fr)}.parcel-stat{text-align:center;padding:5px 3px;border-right:1px solid var(--line);cursor:pointer}.parcel-stat:last-child{border:0}.parcel-emoji{font-size:26px}.parcel-count{font-size:22px;font-weight:950;margin-top:7px}.parcel-label{font-size:10px;margin-top:4px;color:#626671;white-space:nowrap}.parcel-line{height:4px;border-radius:10px;margin:10px 0 0}.china-line{background:var(--red)}.way-line{background:var(--blue)}.office-line{background:var(--gold)}.issued-line{background:var(--green)}
-.vip-banner{margin-top:14px;border-radius:22px;padding:15px 13px;color:#fff;background:linear-gradient(115deg,#e50929,#a90019);display:flex;align-items:center;gap:10px;min-height:100px;box-shadow:0 9px 22px #e5092922}.crown{font-size:38px}.vip-content{flex:1;min-width:0}.vip-caption{font-size:11px;color:#ffe1e6}.vip-name{font-size:24px;font-weight:950;color:#ffe18b;margin-top:4px}.vip-discount{display:inline-block;background:#ffe18b;color:#482900;padding:6px 9px;border-radius:30px;font-size:10px;font-weight:850;margin-top:5px}.vip-more{border:0;background:#fff;color:#ad001b;padding:10px;border-radius:20px;font-size:10px;font-weight:850;white-space:nowrap}
-.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.quick button{min-height:100px;border:1px solid var(--line);border-radius:20px;background:#fff;padding:11px 5px;color:#242329;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;box-shadow:0 4px 12px #00000004}.quick-icon{font-size:27px;color:var(--red)}.quick-label{font-size:10px;line-height:1.35;text-align:center}.page-heading{font-size:22px;font-weight:950;margin:5px 2px 16px;letter-spacing:-.5px}.filter-row{display:flex;gap:7px;overflow-x:auto;padding-bottom:13px}.filter{border:1px solid var(--line);background:#fff;color:#555;border-radius:30px;padding:10px 14px;font-size:11px;white-space:nowrap}.filter.active{background:var(--red);color:#fff;border-color:var(--red)}.parcel-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:10px;box-shadow:0 4px 12px #00000004}.parcel-top{display:flex;justify-content:space-between;gap:8px}.track{font-size:13px;font-weight:850;overflow-wrap:anywhere}.status{font-size:10px;padding:6px 9px;border-radius:20px;white-space:nowrap;font-weight:800}.status.china{background:#fff0f1;color:#d00}.status.way{background:#eaf2ff;color:#176bda}.status.office{background:#fff2df;color:#c67800}.status.issued{background:#e9f8ee;color:#168b45}.parcel-meta{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #f0f1f4;margin-top:12px;padding-top:11px;font-size:11px;color:#777}.info-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #f0f1f4;font-size:12px}.info-row:last-child{border:0}.info-row span{color:#777}.info-row b{text-align:right;overflow-wrap:anywhere}.empty{text-align:center;background:#fff;padding:30px 15px;border-radius:19px;color:#777;font-size:13px;border:1px solid var(--line)}.empty div{font-size:35px;margin-bottom:10px}.search-input{width:100%;border:1px solid #e5e7ec;border-radius:15px;padding:14px;font-size:14px;outline:none;margin-bottom:13px;background:white}.search-input:focus{border-color:#f08b9a;box-shadow:0 0 0 3px #e5092910}#map{height:350px;border-radius:16px;overflow:hidden}.map-note{font-size:11px;color:#777;line-height:1.6;margin:12px 4px}.map-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.legend-item{background:#f7f8fa;border-radius:12px;padding:10px 5px;text-align:center;font-size:10px}.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:4px}
-.modal-bg{display:none;position:fixed;inset:0;background:#0009;z-index:2000;align-items:center;justify-content:center;padding:20px}.modal-bg.show{display:flex}.modal{width:100%;max-width:360px;background:white;border-radius:25px;padding:21px;text-align:center;box-shadow:0 20px 60px #0003}.modal h3{margin:0 0 8px}.modal p{font-size:12px;color:#777}.modal img{width:210px;height:210px;object-fit:contain}.modal button{width:100%;border:0;background:var(--red);color:#fff;padding:13px;border-radius:14px;margin-top:10px;font-weight:800}
-.bottom{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;box-shadow:0 -7px 25px #0000000c;border-top:1px solid var(--line)}.bottom-inner{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px calc(10px + env(safe-area-inset-bottom))}.nav{border:0;background:transparent;color:#858995;display:flex;flex-direction:column;align-items:center;gap:5px;padding:5px 1px;font-size:10px;position:relative}.nav-icon{font-size:22px;line-height:1}.nav.active{color:var(--red);font-weight:900}.nav.active:after{content:"";position:absolute;bottom:-6px;height:3px;width:65%;background:var(--red);border-radius:5px}.toast{position:fixed;z-index:3000;bottom:98px;left:50%;transform:translateX(-50%);background:#202024;color:white;padding:12px 18px;border-radius:25px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;max-width:90%;text-align:center}.toast.show{opacity:1}
-.drawer-backdrop{position:fixed;inset:0;background:#0008;z-index:1500;opacity:0;visibility:hidden;transition:.25s}.drawer-backdrop.show{opacity:1;visibility:visible}.drawer{position:fixed;top:0;bottom:0;left:0;width:min(84%,330px);background:#111310;color:#fff;z-index:1600;transform:translateX(-105%);transition:transform .28s;padding:0 0 env(safe-area-inset-bottom);display:flex;flex-direction:column;box-shadow:12px 0 35px #0003}.drawer.show{transform:translateX(0)}.drawer-head{padding:20px 18px 16px;border-bottom:1px solid #282a27}.drawer-brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:950}.drawer-brand img{width:45px;height:45px;object-fit:contain;background:white;border-radius:14px;padding:3px}.drawer-user{display:flex;align-items:center;gap:12px;padding:17px 18px;border-bottom:1px solid #282a27}.drawer-avatar{width:50px;height:50px;border-radius:16px;background:#ed1029;color:white;display:grid;place-items:center;font-size:27px}.drawer-user-name{font-size:16px;font-weight:850}.drawer-user-sub{font-size:11px;color:#aaa;margin-top:5px}.drawer-label{font-size:10px;letter-spacing:2px;color:#777;padding:20px 22px 8px}.drawer-links{overflow-y:auto;padding:0 10px;flex:1}.drawer-link{width:100%;display:flex;align-items:center;gap:15px;border:0;background:transparent;color:#c5c6c4;padding:14px 15px;border-radius:15px;text-align:left;font-size:14px}.drawer-link .dicon{width:27px;text-align:center;font-size:21px;color:#999}.drawer-link.active,.drawer-link:active{background:#31161b;color:#ff344c}.drawer-link.active .dicon{color:#ff344c}.drawer-support{margin:12px;padding:15px;border-radius:18px;background:#31161b;color:#fff;border:1px solid #5b202b;display:flex;align-items:center;gap:10px;text-align:left}.drawer-support strong{display:block;font-size:13px}.drawer-support small{display:block;color:#d7aeb5;margin-top:4px}.drawer-footer{padding:15px 20px;border-top:1px solid #282a27;color:#777;font-size:11px}.drawer-logout{background:none;border:0;color:#aaa;font-size:13px;padding:10px 0 15px}
-@media(max-width:380px){.wallet{padding:10px 7px;gap:6px}.wallet-icon{width:39px;height:39px}.wallet-number{font-size:19px}.parcel-emoji{font-size:24px}.parcel-label{font-size:9px}.brand-title{font-size:18px}.hero-title{font-size:16px}}
-</style>
-</head>
-<body>
-<div class="app">
-<header class="header"><div class="top">
-<button class="menu-trigger" onclick="openMenu()">☰</button>
-<div class="brand"><img class="logo" src="logo.jpg" onerror="this.style.display='none'"><div><div class="brand-title"><span class="tez">Tez</span> Kargo</div><div class="brand-sub">Быстрая доставка из Китая</div></div></div>
-<div class="header-actions"><button class="top-icon" onclick="openNotifications()">♧</button><button class="top-icon" onclick="go('profile')">⚙</button></div></div>
-<div class="user-strip"><div class="avatar">👤</div><div class="user-info"><div class="user-name" id="userName">Загрузка...</div><div class="vip-line">👑 <span id="userLevel">Клиент</span></div><div class="client-code">Код: <b id="clientCode">---</b> <button class="copy-mini" onclick="copyCode()">▢</button></div></div><button class="qr-small" onclick="openQR()"><img id="qrPreview" src="" alt="QR"><span>Мой QR</span></button></div></header>
-<main class="content">
-<section class="page active" id="homePage">
-<div class="hero"><div class="hero-icon">✈️</div><div class="hero-copy"><div class="hero-title">Быстрая доставка из Китая</div><div class="hero-sub">Покупки из Китая — удобно с Tez Kargo</div></div><button onclick="go('parcels')">Мои грузы ›</button></div>
-<div class="wallets"><div class="wallet pickup-wallet"><div class="wallet-info"><div class="wallet-icon money">🚗</div><div class="wallet-label">Еду за посылкой</div><div class="wallet-number">Подготовьте мой заказ</div><button class="wallet-action red" onclick="requestPickup()">Сообщить офису ›</button></div></div><div class="wallet"><div class="wallet-icon points">⭐</div><div class="wallet-info"><div class="wallet-label">Ваши бонусы</div><div class="wallet-number"><span id="bonus">0</span> <small>баллов</small></div><button class="wallet-action pink" onclick="go('bonuses')">Подробнее ›</button></div></div></div>
-<div class="section"><div class="section-title"><h2>📦 Мои посылки</h2><button onclick="go('parcels')">Все посылки ›</button></div><div class="parcel-stats"><div class="parcel-stat" onclick="openParcelFilter('china')"><div class="parcel-emoji">🇨🇳</div><div class="parcel-count" id="chinaCount">0</div><div class="parcel-label">В Китае</div><div class="parcel-line china-line"></div></div><div class="parcel-stat" onclick="openParcelFilter('way')"><div class="parcel-emoji">🚚</div><div class="parcel-count" id="wayCount">0</div><div class="parcel-label">В пути</div><div class="parcel-line way-line"></div></div><div class="parcel-stat" onclick="openParcelFilter('office')"><div class="parcel-emoji">🏠</div><div class="parcel-count" id="officeCount">0</div><div class="parcel-label">В офисе</div><div class="parcel-line office-line"></div></div><div class="parcel-stat" onclick="openParcelFilter('issued')"><div class="parcel-emoji">📦</div><div class="parcel-count" id="issuedCount">0</div><div class="parcel-label">Выдано</div><div class="parcel-line issued-line"></div></div></div></div>
-<div class="vip-banner"><div class="crown">👑</div><div class="vip-content"><div class="vip-caption">Ваш статус лояльности</div><div class="vip-name" id="vipBanner">BRONZE</div><div class="vip-discount">Скидка <span id="vipDiscount">0</span>% ⓘ</div></div><button class="vip-more" onclick="go('bonuses')">Подробнее ›</button></div>
-<div class="quick"><button onclick="go('unknown')"><span class="quick-icon">📦</span><span class="quick-label">Неизвестные<br>посылки</span></button><button onclick="go('bonuses')"><span class="quick-icon">🎁</span><span class="quick-label">Реферальная<br>программа</span></button><button onclick="openSupport()"><span class="quick-icon">🟢</span><span class="quick-label">Написать<br>менеджеру</span></button></div>
-<div class="section"><div class="section-title"><h2>🚚 Грузы на карте</h2><button onclick="go('cargoMap')">Открыть ›</button></div><div style="font-size:12px;color:#777;line-height:1.5">Посмотрите маршрут доставки и статус ваших посылок.</div><button onclick="go('cargoMap')" style="width:100%;margin-top:12px;border:0;background:#ed1029;color:white;border-radius:14px;padding:14px;font-weight:850">📍 Смотреть грузы на карте</button></div>
-</section>
-<section class="page" id="parcelsPage"><div class="page-heading">📦 Мои посылки</div><input id="parcelSearch" class="search-input" placeholder="Поиск по трек-коду..." oninput="renderParcels()"><div class="filter-row"><button class="filter active" onclick="setFilter('all',this)">Все</button><button class="filter" onclick="setFilter('china',this)">Китай</button><button class="filter" onclick="setFilter('way',this)">В пути</button><button class="filter" onclick="setFilter('office',this)">В офисе</button><button class="filter" onclick="setFilter('issued',this)">Выдано</button></div><div id="parcelList"><div class="empty">Загрузка...</div></div></section>
-<section class="page" id="unknownPage"><div class="page-heading">📦 Неизвестные посылки</div><div class="info-card"><h3>Посылки без привязки к клиенту</h3><p style="font-size:12px;color:#777;line-height:1.6">Здесь можно проверить посылки, которые пока не привязаны к вашему клиентскому коду.</p></div><div id="unknownList"><div class="empty"><div>🔎</div>Загрузка неизвестных посылок...</div></div><button onclick="loadUnknownParcels()" style="width:100%;background:#ed1029;color:white;border:0;padding:14px;border-radius:14px;margin-top:10px">🔄 Обновить</button></section>
-<section class="page" id="cargoMapPage"><div class="page-heading">🚚 Грузы на карте</div><div class="map-card"><div id="map"></div><div class="map-legend"><div class="legend-item"><span class="legend-dot" style="background:#e50929"></span>Китай</div><div class="legend-item"><span class="legend-dot" style="background:#176bda"></span>В пути</div><div class="legend-item"><span class="legend-dot" style="background:#13a34a"></span>В офисе</div></div><div class="map-note"><b>Маршрут:</b> Гуанчжоу → Бишкек → Токмок.<br>Местоположение отображается приблизительно по статусу посылки. GPS-трекинг в реальном времени отсутствует.</div></div><div class="section"><div class="section-title"><h2>Посылки на маршруте</h2></div><div id="mapParcelList"><div class="empty">Загрузка посылок...</div></div></div></section>
-<section class="page" id="bonusesPage"><div class="page-heading">⭐ Мои бонусы</div><div class="info-card"><h3>🎁 Реферальная программа</h3><div class="info-row"><span>Бонусы</span><b id="bonusPage">0</b></div><div class="info-row"><span>Приглашено друзей</span><b id="refCount">0</b></div><div class="info-row"><span>Реферальные бонусы</span><b id="refBonus">0 сом</b></div><div class="info-row"><span>Уровень</span><b id="bonusLevel">Bronze</b></div><div class="info-row"><span>Скидка</span><b id="bonusDiscount">0%</b></div><button onclick="showReferrals()" style="width:100%;background:#ed1029;color:white;border:0;padding:14px;border-radius:14px;margin-top:12px">Мои приглашённые друзья</button><button onclick="shareReferral()" style="width:100%;background:#fff0f2;color:#c9001c;border:0;padding:14px;border-radius:14px;margin-top:9px">Пригласить друга</button></div></section>
-<section class="page" id="statisticsPage"><div class="page-heading">📊 Статистика</div><div class="info-card"><div class="info-row"><span>Всего посылок</span><b id="statTotal">0</b></div><div class="info-row"><span>В Китае</span><b id="statChina">0</b></div><div class="info-row"><span>В пути</span><b id="statWay">0</b></div><div class="info-row"><span>В офисе</span><b id="statOffice">0</b></div><div class="info-row"><span>Выдано</span><b id="statIssued">0</b></div></div></section>
-<section class="page" id="profilePage"><div class="page-heading">👤 Мой профиль</div><div class="info-card" id="profileDetails">Загрузка профиля...</div><div class="info-card"><h3>📍 Адрес получения</h3><p id="warehouseAddress"></p><button onclick="copyWarehouse()" style="width:100%;background:#ed1029;color:white;border:0;padding:14px;border-radius:14px">Скопировать адрес</button></div></section>
-</main></div>
-<nav class="bottom"><div class="bottom-inner"><button class="nav active" onclick="go('home',this)"><span class="nav-icon">⌂</span>Главная</button><button class="nav" onclick="go('parcels',this)"><span class="nav-icon">▣</span>Посылки</button><button class="nav" onclick="go('bonuses',this)"><span class="nav-icon">🎁</span>Бонусы</button><button class="nav" onclick="go('statistics',this)"><span class="nav-icon">▥</span>Статистика</button><button class="nav" onclick="go('profile',this)"><span class="nav-icon">♟</span>Профиль</button></div></nav>
-<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeMenu()"></div><aside class="drawer" id="drawer"><div class="drawer-head"><div class="drawer-brand"><img src="logo.jpg" onerror="this.style.display='none'"><span><span style="color:#ff344c">TEZ</span> KARGO</span><button onclick="closeMenu()" style="margin-left:auto;background:none;border:0;color:#aaa;font-size:25px">×</button></div></div><div class="drawer-user"><div class="drawer-avatar">👤</div><div><div class="drawer-user-name" id="drawerName">Кардар</div><div class="drawer-user-sub">🟢 Онлайн · Tez Kargo</div></div></div><div class="drawer-label">НЕГИЗГИ БӨЛҮМДӨР</div><div class="drawer-links"><button class="drawer-link active" data-page="home" onclick="drawerGo('home')"><span class="dicon">⌂</span>Главная</button><button class="drawer-link" data-page="parcels" onclick="drawerGo('parcels')"><span class="dicon">▣</span>Мои посылки</button><button class="drawer-link" data-page="cargoMap" onclick="drawerGo('cargoMap')"><span class="dicon">📍</span>Грузы на карте</button><button class="drawer-link" data-page="unknown" onclick="drawerGo('unknown')"><span class="dicon">⌕</span>Неизвестные посылки</button><button class="drawer-link" data-page="parcels" onclick="drawerGo('parcels')"><span class="dicon">🔍</span>Поиск посылки</button><button class="drawer-link" data-page="bonuses" onclick="drawerGo('bonuses')"><span class="dicon">¥</span>Покупка Юани</button><button class="drawer-link" data-page="bonuses" onclick="drawerGo('bonuses')"><span class="dicon">♧</span>Инструкции / бонусы</button><button class="drawer-link" data-page="statistics" onclick="drawerGo('statistics')"><span class="dicon">▥</span>Статистика</button><button class="drawer-link" data-page="profile" onclick="drawerGo('profile')"><span class="dicon">⚙</span>Профиль</button></div><button class="drawer-support" onclick="closeMenu();openSupport()"><span style="font-size:28px">🎧</span><span><strong>Поддержка 24/7</strong><small>Мы всегда рядом!</small></span><span style="margin-left:auto;color:#ff344c">›</span></button><div class="drawer-footer"><button class="drawer-logout" onclick="closeMenu();toast('Кабинет можно закрыть через Telegram')">⇥　Выход</button><div>Tez Kargo · Premium</div></div></aside>
-<div class="modal-bg" id="qrModal" onclick="closeQR(event)"><div class="modal"><h3>Мой QR код</h3><p>Покажите QR сотруднику Tez Kargo</p><img id="qrLarge"><div id="qrCodeLabel"></div><button onclick="closeQR()">Закрыть</button></div></div><div class="toast" id="toast"></div>
-<div class="modal-bg" id="notificationModal"><div class="modal" style="max-width:380px;text-align:left"><h3 style="text-align:center">🔔 Уведомления</h3><p>Кайсы билдирүүлөрдү алгыңыз келерин тандаңыз.</p><div style="display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #eee"><b>🇨🇳 Товар Кытайга келгенде</b><input type="checkbox" id="notifyChina"></div><div style="display:flex;justify-content:space-between;align-items:center;padding:15px 0"><b>🚚 Товар жолго чыкканда</b><input type="checkbox" id="notifyWay"></div><button onclick="saveNotifications()">💾 Сактоо</button><button onclick="closeNotifications()" style="background:#eee;color:#222">Жабуу</button></div></div>
-<script>
-const API_URL="https://script.google.com/macros/s/AKfycbwVgYyCu8YuPxqhdkOra1F0FfSENe44ys-Ad_wRdQp3CfuR2ISzlWZ4Irt7_IFz3a_2/exec";
-const ADDON_API_URL="https://script.google.com/macros/s/AKfycbyekZVKNUhjoyHB4y9HiKya3o5ug2cXFGL9s4EyEK5i3WeyL147D-4m4jsBFJE-Q4EL/exec";
-const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand()}const params=new URLSearchParams(location.search);const tg_id=tg?.initDataUnsafe?.user?.id?String(tg.initDataUnsafe.user.id):params.get("tg_id");let profileData={},allParcels=[],currentFilter="all",mapInstance=null;
-function api(url){return fetch(url,{method:"GET",redirect:"follow",cache:"no-store"}).then(r=>r.text()).then(t=>{try{return JSON.parse(t)}catch(e){console.error("API RESPONSE:",t);throw Error("API JSON эмес жооп кайтарды")}})}
-function addonApi(url){return new Promise((resolve,reject)=>{let cb="tezKargoCallback_"+Date.now()+"_"+Math.floor(Math.random()*100000),s=document.createElement("script"),done=false,t=setTimeout(()=>finish(Error("API жооп берген жок")),15000);function finish(e,d){if(done)return;done=true;clearTimeout(t);delete window[cb];s.remove();e?reject(e):resolve(d)}window[cb]=d=>finish(null,d);s.onerror=()=>finish(Error("API байланышы иштеген жок"));s.src=url+(url.includes("?")?"&":"?")+"callback="+encodeURIComponent(cb)+"&_="+Date.now();document.head.appendChild(s)})}
-function toast(m){let e=document.getElementById("toast");e.textContent=m;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2500)}function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function copyText(v){if(!v)return toast("Нет данных");if(navigator.clipboard?.writeText)navigator.clipboard.writeText(String(v)).then(()=>toast("Скопировано")).catch(()=>fallbackCopy(v));else fallbackCopy(v)}function fallbackCopy(v){let t=document.createElement("textarea");t.value=v;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();toast("Скопировано")}function copyCode(){copyText(profileData.client_code)}function copyWarehouse(){copyText(profileData.address_warehouse||"Токмок, Центральный рынок, рядом с Монолит, ул. Узбекская 6а/2")}
-function openQR(){let c=profileData.client_code;if(!c)return toast("Код не найден");let u="https://quickchart.io/qr?text="+encodeURIComponent(c)+"&size=300";qrPreview.src=u;qrLarge.src=u;qrCodeLabel.textContent=c;qrModal.classList.add("show")}function closeQR(e){if(!e||e.target.id==="qrModal")qrModal.classList.remove("show")}
-function openSupport(){let u="https://wa.me/message/BYH4RBQ6BZRTO1";if(tg?.openLink)tg.openLink(u);else window.open(u,"_blank")}function shareReferral(){let t="Присоединяйтесь к Tez Kargo! Мой код: "+(profileData.client_code||""),u="https://t.me/share/url?url="+encodeURIComponent("https://t.me/Tez_kargo_bot")+"&text="+encodeURIComponent(t);if(tg?.openTelegramLink)tg.openTelegramLink(u);else window.open(u,"_blank")}
-function requestPickup(){if(!tg_id)return toast("Откройте кабинет через Telegram");if(!profileData.client_code)return toast("Профиль ещё не загружен");if(!confirm("Сообщить офису, что вы едете за посылкой?"))return;toast("Отправляем запрос...");addonApi(ADDON_API_URL+"?action=pickup_request&tg_id="+encodeURIComponent(tg_id)).then(d=>{if(d.success===true)toast("Офис получил уведомление! 🚗");else if(d.error==="Офисте посылка жок")toast("У вас пока нет посылок в офисе 📦");else toast(d.error||d.message||"Не удалось отправить уведомление")}).catch(e=>{console.error(e);toast("Ката: "+e.message)})}
-function openNotifications(){if(!tg_id)return toast("Откройте кабинет через Telegram");notificationModal.classList.add("show");toast("Настройки загружаются...");addonApi(ADDON_API_URL+"?action=notification_settings&tg_id="+encodeURIComponent(tg_id)).then(d=>{if(d.success!==true)throw Error(d.error||"Настройки не загружены");notifyChina.checked=d.china;notifyWay.checked=d.way}).catch(e=>{console.error(e);toast("Настройки загрузить не удалось")})}function closeNotifications(){notificationModal.classList.remove("show")}function saveNotifications(){if(!tg_id)return toast("Telegram ID найден жок");let china=notifyChina.checked,way=notifyWay.checked;toast("Сохраняем настройки...");addonApi(ADDON_API_URL+"?action=save_notification_settings&tg_id="+encodeURIComponent(tg_id)+"&china="+encodeURIComponent(china)+"&way="+encodeURIComponent(way)).then(d=>{if(d.success===true){toast("Настройки сохранены ✅");closeNotifications()}else toast(d.error||"Ошибка сохранения")}).catch(e=>{console.error(e);toast("Не удалось сохранить настройки")})}
-function openMenu(){drawer.classList.add("show");drawerBackdrop.classList.add("show")}function closeMenu(){drawer.classList.remove("show");drawerBackdrop.classList.remove("show")}function drawerGo(p){closeMenu();go(p)}function go(p,b){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));let t=document.getElementById(p+"Page");if(!t)return;t.classList.add("active");document.querySelectorAll(".nav").forEach(x=>x.classList.remove("active"));if(b)b.classList.add("active");else{let i={home:0,parcels:1,bonuses:2,statistics:3,profile:4}[p];if(i!==undefined)document.querySelectorAll(".nav")[i].classList.add("active")}document.querySelectorAll(".drawer-link").forEach(x=>x.classList.toggle("active",x.dataset.page===p));if(p==="cargoMap")setTimeout(initMap,200);if(p==="unknown")loadUnknownParcels()}function openParcelFilter(f){currentFilter=f;go("parcels");renderParcels()}
-function loadProfile(){if(!tg_id)return toast("Откройте кабинет через Telegram");api(API_URL+"?action=profile&tg_id="+encodeURIComponent(tg_id)).then(d=>{if(d.status!=="ok")throw Error("Profile not found");profileData=d;let l=d.referral_level||"Bronze",b=d.referral_bonus??0;userName.textContent=d.name||"Клиент";drawerName.textContent=d.name||"Кардар";clientCode.textContent=d.client_code||"---";bonus.textContent=b;bonusPage.textContent=b;userLevel.textContent=l+" клиент";vipBanner.textContent=l.toUpperCase();vipDiscount.textContent=d.discount_percent??0;refCount.textContent=d.referral_count??0;refBonus.textContent=b+" сом";bonusLevel.textContent=l;bonusDiscount.textContent=(d.discount_percent??0)+"%";warehouseAddress.textContent=d.address_warehouse||"Токмок, Центральный рынок, рядом с Монолит, ул. Узбекская 6а/2";profileDetails.innerHTML=`<div class="info-row"><span>Имя</span><b>${esc(d.name||"-")}</b></div><div class="info-row"><span>Телефон</span><b>${esc(d.phone||"-")}</b></div><div class="info-row"><span>Код клиента</span><b>${esc(d.client_code||"-")}</b></div><div class="info-row"><span>Бонусы</span><b>${esc(b)}</b></div><div class="info-row"><span>Уровень</span><b>${esc(l)}</b></div><div class="info-row"><span>Скидка</span><b>${esc(d.discount_percent??0)}%</b></div>`}).catch(e=>{console.error(e);toast("Не удалось загрузить профиль")})}
-function norm(s){s=String(s||"").toLowerCase().trim();if(s.includes("выдан")||s==="issued")return"issued";if(s.includes("офис")||s==="office")return"office";if(s.includes("китай")||s==="china")return"china";if(s.includes("пут")||s==="way"||s.includes("дорог"))return"way";return s}function status(p){return norm(p.status||p.статус||"")}function track(p){return p.track||p.трек||p.track_code||"Без трек-кода"}
-function loadParcels(){if(!tg_id)return;api(API_URL+"?action=all&tg_id="+encodeURIComponent(tg_id)).then(d=>{let c=d.china||[],w=d.way||[],o=d.office||[],i=d.выдан||d.issued||[];allParcels=[...c.map(p=>({...p,status:"china"})),...w.map(p=>({...p,status:"way"})),...o.map(p=>({...p,status:"office"})),...i.map(p=>({...p,status:"issued"}))];chinaCount.textContent=c.length;wayCount.textContent=w.length;officeCount.textContent=o.length;issuedCount.textContent=i.length;statTotal.textContent=allParcels.length;statChina.textContent=c.length;statWay.textContent=w.length;statOffice.textContent=o.length;statIssued.textContent=i.length;renderParcels();renderMapParcelList()}).catch(e=>{console.error(e);parcelList.innerHTML='<div class="empty">Не удалось загрузить посылки</div>'})}
-function setFilter(f,b){currentFilter=f;document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderParcels()}function statusName(s){return{china:"В Китае",way:"В пути",office:"В офисе",issued:"Выдано"}[s]||"Неизвестно"}
-function renderParcels(){let q=(parcelSearch?.value||"").toLowerCase(),items=allParcels.filter(p=>(currentFilter==="all"||status(p)===currentFilter)&&track(p).toLowerCase().includes(q));if(!items.length){parcelList.innerHTML='<div class="empty"><div>📦</div>Посылок не найдено</div>';return}parcelList.innerHTML=items.map(p=>`<div class="parcel-card"><div class="parcel-top"><div class="track">${esc(track(p))}</div><div class="status ${esc(status(p))}">${statusName(status(p))}</div></div><div class="parcel-meta"><span>📅 ${esc(p.date_sent||p.дата_отправлена||p.date_arrived||"-")}</span><b>${esc(p.price??p.цена??p.total_sum??"-")} сом</b></div></div>`).join("")}
-function renderMapParcelList(){if(!allParcels.length){mapParcelList.innerHTML='<div class="empty">Посылок пока нет</div>';return}mapParcelList.innerHTML=allParcels.filter(p=>status(p)!=="issued").map(p=>`<div class="parcel-card"><div class="parcel-top"><div class="track">${esc(track(p))}</div><div class="status ${esc(status(p))}">${statusName(status(p))}</div></div><div class="parcel-meta"><span>Маршрут: Китай → Токмок</span><b>${status(p)==="office"?"Прибыла":status(p)==="china"?"Китай":"В пути"}</b></div></div>`).join("")||'<div class="empty">Активных грузов нет</div>'}
-function loadUnknownParcels(){if(!tg_id){unknownList.innerHTML='<div class="empty">Откройте кабинет через Telegram</div>';return}unknownList.innerHTML='<div class="empty"><div>🔎</div>Загрузка...</div>';api(ADDON_API_URL+"?action=unknown_parcels&tg_id="+encodeURIComponent(tg_id)).then(d=>{if(d.success!==true)throw Error(d.error||d.message||"Unknown parcels API error");let a=d.parcels||d.unknown||[];if(!a.length){unknownList.innerHTML='<div class="empty"><div>📦</div>Неизвестных посылок нет</div>';return}unknownList.innerHTML=a.map(p=>`<div class="parcel-card"><div class="parcel-top"><div class="track">${esc(track(p))}</div><div class="status way">Не привязана</div></div><div class="parcel-meta"><span>📅 ${esc(p.date_arrived||p.date_sent||"-")}</span><b>${esc(p.price??p.total_sum??"-")} сом</b></div></div>`).join("")}).catch(e=>{console.error(e);unknownList.innerHTML='<div class="empty"><div>⚠️</div>Не удалось загрузить неизвестные посылки</div>'})}
-function initMap(){if(mapInstance||!window.L)return;mapInstance=L.map("map").setView([35,105],3);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(mapInstance);let china=[23.1291,113.2644],bishkek=[42.8746,74.5698],tokmok=[42.8419,75.3015];L.marker(china).addTo(mapInstance).bindPopup("<b>🇨🇳 Китай</b><br>Склад отправки");L.marker(bishkek).addTo(mapInstance).bindPopup("<b>🇰🇬 Бишкек</b><br>Логистический маршрут");L.marker(tokmok).addTo(mapInstance).bindPopup("<b>📍 Токмок</b><br>Пункт получения");L.polyline([china,bishkek,tokmok],{color:"#e50929",weight:5,dashArray:"8 8"}).addTo(mapInstance);allParcels.filter(p=>status(p)!=="issued").forEach(p=>{let s=status(p),pt=s==="china"?china:s==="office"?tokmok:bishkek,col=s==="china"?"#e50929":s==="office"?"#13a34a":"#176bda";L.circleMarker(pt,{radius:7,color:col,fillColor:col,fillOpacity:.9}).addTo(mapInstance).bindPopup("<b>Посылка: "+esc(track(p))+"</b><br>"+statusName(s))});mapInstance.fitBounds([china,bishkek,tokmok],{padding:[25,25]})}
-function showReferrals(){if(!tg_id)return;api(API_URL+"?action=referrals&tg_id="+encodeURIComponent(tg_id)).then(d=>{if(d.status!=="ok")throw Error("Referrals error");let a=(d.referrals||[]).map((r,i)=>(i+1)+". "+(r.name||"Клиент")+" — "+(r.client_code||""));alert("Приглашённые друзья: "+(d.count??a.length)+"\n\n"+(a.length?a.join("\n"):"Пока друзей нет"))}).catch(e=>toast("Не удалось загрузить друзей"))}
-if(tg_id){loadProfile();loadParcels()}else toast("Откройте кабинет через Telegram");
-</script></body></html>
+*{
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+body{
+    margin:0;
+    padding:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:#ffffff;
+    color:#222;
+    min-height:100vh;
+}
+
+.app{
+    max-width:600px;
+    margin:0 auto;
+    min-height:100vh;
+    background:#ffffff;
+    padding-bottom:30px;
+}
+
+/* HEADER */
+
+.header-top{
+    padding:22px 18px 18px;
+    background:linear-gradient(135deg,#ff3b4d,#ff5b6b);
+    color:#ffffff;
+    border-radius:0 0 28px 28px;
+    box-shadow:0 8px 25px rgba(255,59,77,0.25);
+}
+
+.header-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.brand-icon{
+    width:45px;
+    height:45px;
+    background:#ffffff;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:23px;
+}
+
+.brand-name{
+    font-size:20px;
+    font-weight:800;
+}
+
+.brand-sub{
+    font-size:12px;
+    opacity:0.85;
+    margin-top:2px;
+}
+
+.header-title{
+    margin-top:22px;
+    font-size:25px;
+    font-weight:800;
+}
+
+.header-subtitle{
+    margin-top:5px;
+    font-size:14px;
+    opacity:0.9;
+}
+
+/* NAV */
+
+.main-nav{
+    display:flex;
+    gap:8px;
+    padding:14px 15px;
+    background:#ffffff;
+    position:sticky;
+    top:0;
+    z-index:20;
+    border-bottom:1px solid #f0f0f0;
+}
+
+.main-nav button{
+    flex:1;
+    border:none;
+    background:#fff1f3;
+    color:#ff3b4d;
+    padding:11px 8px;
+    border-radius:13px;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.main-nav button.active{
+    background:#ff3b4d;
+    color:#ffffff;
+    box-shadow:0 5px 14px rgba(255,59,77,0.25);
+}
+
+.container{
+    padding:0 15px 20px;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+/* CARDS */
+
+.card{
+    background:#ffffff;
+    border-radius:18px;
+    padding:17px;
+    margin-bottom:13px;
+    border:1px solid #f1f1f1;
+    box-shadow:0 5px 18px rgba(0,0,0,0.06);
+}
+
+.info-card{
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.info-icon{
+    width:44px;
+    height:44px;
+    background:#fff1f3;
+    border-radius:13px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:21px;
+}
+
+.info-content{
+    flex:1;
+}
+
+.info-label{
+    font-size:12px;
+    color:#999;
+    margin-bottom:3px;
+}
+
+.info-value{
+    font-size:16px;
+    font-weight:700;
+    color:#222;
+}
+
+/* CLIENT CODE */
+
+.code-box{
+    margin:8px 0 15px;
+    padding:22px 15px;
+    border-radius:20px;
+    text-align:center;
+    color:#ffffff;
+    background:linear-gradient(135deg,#ff3b4d,#ff6473);
+    box-shadow:0 10px 25px rgba(255,59,77,0.25);
+}
+
+.code-label{
+    font-size:13px;
+    opacity:0.9;
+}
+
+.code{
+    font-size:30px;
+    font-weight:900;
+    letter-spacing:2px;
+    margin:7px 0 13px;
+}
+
+.copy-code-btn{
+    width:100%;
+    border:none;
+    background:#ffffff;
+    color:#ff3b4d;
+    padding:12px;
+    border-radius:12px;
+    font-weight:800;
+    font-size:14px;
+    cursor:pointer;
+}
+    /* 📱 МОЙ QR КОД */
+
+.qr-code-btn{
+    width:100%;
+    margin-top:10px;
+    border:none;
+    background:#222;
+    color:#ffffff;
+    padding:13px;
+    border-radius:12px;
+    font-weight:800;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.qr-code-btn:active{
+    transform:scale(.98);
+}
+
+.client-qr-box{
+    display:none;
+    margin-top:15px;
+    padding:18px;
+    background:#ffffff;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 5px 18px rgba(0,0,0,0.10);
+}
+
+.client-qr-box.show{
+    display:block;
+}
+
+.qr-title{
+    font-size:16px;
+    font-weight:900;
+    color:#222;
+    margin-bottom:12px;
+}
+
+.client-qr-box img{
+    width:230px;
+    height:230px;
+    max-width:100%;
+    display:block;
+    margin:0 auto;
+    border-radius:10px;
+}
+
+.qr-code-text{
+    margin-top:12px;
+    font-size:20px;
+    font-weight:900;
+    letter-spacing:2px;
+    color:#ff3b4d;
+}
+
+.qr-hint{
+    margin-top:8px;
+    font-size:12px;
+    color:#999;
+    line-height:1.4;
+}
+
+/* WAREHOUSE */
+
+.warehouse{
+    background:#ffffff;
+    border:1px solid #f0f0f0;
+    border-left:5px solid #ff3b4d;
+    border-radius:17px;
+    padding:17px;
+    margin-bottom:15px;
+    box-shadow:0 5px 18px rgba(0,0,0,0.05);
+}
+
+.warehouse-title{
+    font-weight:800;
+    color:#ff3b4d;
+    margin-bottom:10px;
+}
+
+.warehouse-address{
+    background:#fff7f8;
+    padding:13px;
+    border-radius:12px;
+    font-size:14px;
+    line-height:1.5;
+    white-space:pre-line;
+    word-break:break-word;
+}
+
+.copy-btn{
+    width:100%;
+    margin-top:11px;
+    background:#ff3b4d;
+    color:#ffffff;
+    border:none;
+    padding:12px;
+    border-radius:12px;
+    font-size:14px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+/* BONUS */
+
+.bonus-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-bottom:15px;
+}
+
+.bonus-card{
+    background:#ffffff;
+    border:1px solid #f0f0f0;
+    border-radius:17px;
+    padding:17px;
+    box-shadow:0 5px 18px rgba(0,0,0,0.05);
+}
+
+.bonus-icon{
+    font-size:24px;
+    margin-bottom:8px;
+}
+
+.bonus-title{
+    font-size:12px;
+    color:#999;
+}
+
+.bonus-value{
+    color:#ff3b4d;
+    font-size:20px;
+    font-weight:900;
+    margin-top:4px;
+}
+
+/* LEVEL */
+
+.level-box{
+    padding:19px;
+    border-radius:18px;
+    text-align:center;
+    margin-bottom:17px;
+    font-weight:800;
+    box-shadow:0 6px 20px rgba(0,0,0,0.07);
+}
+
+.level-title{
+    font-size:12px;
+    opacity:0.7;
+    margin-bottom:5px;
+}
+
+.level-value{
+    font-size:21px;
+}
+
+.vip{
+    background:linear-gradient(135deg,#ffe5e8,#ff9ca8);
+    color:#a80016;
+}
+
+.gold{
+    background:linear-gradient(135deg,#fff1d6,#ffd27a);
+    color:#8a5700;
+}
+
+.silver{
+    background:linear-gradient(135deg,#f1f1f1,#d3d3d3);
+    color:#555;
+}
+
+.newbie{
+    background:linear-gradient(135deg,#fff1f3,#ffdce0);
+    color:#c42135;
+}
+
+/* PARCELS */
+
+.parcel-header{
+    margin:5px 0 14px;
+}
+
+.parcel-header h2{
+    margin:0;
+    font-size:22px;
+}
+
+.parcel-header p{
+    margin:5px 0 0;
+    color:#999;
+    font-size:13px;
+}
+
+.filters{
+    display:flex;
+    gap:7px;
+    overflow-x:auto;
+    padding:2px 0 12px;
+    scrollbar-width:none;
+}
+
+.filters::-webkit-scrollbar{
+    display:none;
+}
+
+.filter-btn{
+    flex-shrink:0;
+    border:1px solid #ffd5da;
+    background:#fff5f6;
+    color:#ff3b4d;
+    padding:10px 13px;
+    border-radius:12px;
+    font-size:12px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.filter-btn.active{
+    background:#ff3b4d;
+    color:#ffffff;
+    border-color:#ff3b4d;
+}
+
+/* PARCEL CARD */
+
+.parcel-card{
+    background:#ffffff;
+    border:1px solid #eeeeee;
+    border-radius:18px;
+    padding:16px;
+    margin-bottom:12px;
+    box-shadow:0 5px 18px rgba(0,0,0,0.06);
+    position:relative;
+    overflow:hidden;
+}
+
+.parcel-card::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    bottom:0;
+    width:5px;
+    background:#ff3b4d;
+}
+
+.parcel-top{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:center;
+    margin-bottom:13px;
+}
+
+.parcel-track{
+    font-weight:900;
+    font-size:16px;
+    word-break:break-all;
+}
+
+.status-badge{
+    flex-shrink:0;
+    background:#fff1f3;
+    color:#ff3b4d;
+    padding:6px 9px;
+    border-radius:9px;
+    font-size:11px;
+    font-weight:800;
+}
+
+.parcel-info{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.parcel-info-item{
+    background:#fafafa;
+    padding:10px;
+    border-radius:11px;
+}
+
+.parcel-info-label{
+    color:#999;
+    font-size:10px;
+    margin-bottom:4px;
+}
+
+.parcel-info-value{
+    font-size:13px;
+    font-weight:700;
+}
+
+/* EMPTY */
+
+.empty{
+    text-align:center;
+    padding:35px 15px;
+    color:#999;
+}
+
+.empty-icon{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+/* LOADING */
+
+.loading{
+    text-align:center;
+    padding:35px 10px;
+    color:#999;
+}
+
+.spinner{
+    width:32px;
+    height:32px;
+    border:3px solid #ffe1e5;
+    border-top-color:#ff3b4d;
+    border-radius:50%;
+    animation:spin 0.8s linear infinite;
+    margin:0 auto 12px;
+}
+
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+/* SUCCESS */
+
+.success{
+    display:none;
+    background:#27ae60;
+    color:#ffffff;
+    padding:12px 15px;
+    border-radius:12px;
+    margin-bottom:13px;
+    text-align:center;
+    font-size:14px;
+    font-weight:700;
+}
+
+/* ERROR */
+
+.error-box{
+    display:none;
+    background:#fff1f3;
+    color:#d9233e;
+    padding:14px;
+    border-radius:13px;
+    margin-bottom:13px;
+    text-align:center;
+    font-size:13px;
+}
+
+/* DEBUG */
+
+.debug-box{
+    display:none;
+    background:#222;
+    color:#00ff88;
+    padding:10px;
+    margin-bottom:12px;
+    border-radius:10px;
+    font-size:11px;
+    word-break:break-all;
+}
+
+@media(max-width:380px){
+
+    .main-nav button{
+        font-size:11px;
+        padding:10px 5px;
+    }
+
+    .parcel-info{
+        grid-template-columns:1fr;
+    }
+
+    .bonus-grid{
+        grid-template-columns:1fr;
+    }
+
+}@media(max-width:380px){
+
+    .main-nav button{
+        font-size:11px;
+        padding:10px 5px;
+    }
+
+    .parcel-info{
+        grid-template-columns:1fr;
+    }
+
+    .bonus-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+/* HEADER LOGO ОҢ ЖАКТА */
+
+.header-logo{
+    width:80px;
+    height:80px;
+    background:#ffffff;
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    flex-shrink:0;
+    box-shadow:0 4px 12px rgba(0,0,0,0.12);
+}
+
+.header-logo img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
+}
+/* =====================================================
+   REAL CARGO MAP
+===================================================== */
+
+.cargo-map{
+    position:relative;
+    height:430px;
+    margin-top:15px;
+    border-radius:22px;
+    overflow:hidden;
+    border:1px solid #e1e8f0;
+    box-shadow:0 6px 20px rgba(0,0,0,0.10);
+    background:#eaf2f8;
+}
+
+#cargoRealMap{
+    width:100%;
+    height:100%;
+}
+
+.cargo-map-info{
+    position:absolute;
+    z-index:1000;
+    left:12px;
+    right:12px;
+   top:12px;
+    background:rgba(255,255,255,0.96);
+    border-radius:15px;
+    padding:12px 14px;
+    box-shadow:0 5px 18px rgba(0,0,0,0.15);
+    text-align:center;
+    font-size:13px;
+    font-weight:800;
+    color:#333;
+}
+/* =====================================================
+   LIVE INDICATOR
+===================================================== */
+
+.live-status{
+    position:absolute;
+    z-index:1100;
+    left:12px;
+    bottom:12px;
+
+    display:flex;
+    align-items:center;
+    gap:7px;
+
+    background:rgba(255,255,255,0.96);
+    padding:7px 12px;
+
+    border-radius:20px;
+
+    font-size:12px;
+    font-weight:900;
+    color:#e53935;
+
+    box-shadow:0 4px 14px rgba(0,0,0,0.18);
+}
+
+.live-dot{
+    width:9px;
+    height:9px;
+    background:#e53935;
+    border-radius:50%;
+
+    animation:liveBlink 1s infinite;
+}
+
+@keyframes liveBlink{
+    0%,100%{
+        opacity:1;
+        transform:scale(1);
+        box-shadow:0 0 0 0 rgba(229,57,53,0.5);
+    }
+
+    50%{
+        opacity:.35;
+        transform:scale(1.25);
+        box-shadow:0 0 0 5px rgba(229,57,53,0);
+    }
+}
+
+/* Убираем подпись Leaflet */
+
+.leaflet-control-attribution{
+    display:none !important;
+}
+.cargo-map-info strong{
+    color:#ff3b4d;
+}
+
+.cargo-marker{
+    background:#ffffff;
+    border-radius:50%;
+    width:42px;
+    height:42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:23px;
+    border:3px solid #ff3b4d;
+    box-shadow:0 4px 12px rgba(0,0,0,0.25);
+}
+
+.cargo-truck-marker{
+    background:#ff3b4d;
+    border:3px solid #ffffff;
+    border-radius:50%;
+    width:46px;
+    height:46px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+    box-shadow:0 5px 16px rgba(255,59,77,0.45);
+}
+</style></head><body><div class="app">
+
+<!-- HEADER -->
+
+<div class="header-top">
+
+<div class="header-row">
+
+<div class="brand">
+
+<div class="brand-icon">
+📦
+</div>
+
+<div>
+
+<div class="brand-name">
+TEZ KARGO
+</div>
+
+<div class="brand-sub">
+Быстрая доставка из Китая
+</div>
+
+</div>
+
+</div>
+
+<!-- ЛОГОТИП ОҢ ЖАКТА -->
+
+<div class="header-logo">
+<img src="logo.jpg" alt="Tez Kargo">
+</div>
+
+</div>
+
+<div class="header-title">
+Личный кабинет
+</div>
+
+<div class="header-subtitle">
+Управляйте своими посылками и бонусами
+</div>
+
+</div>
+
+<!-- NAV -->
+
+<div class="main-nav">
+
+<button
+id="homeBtn"
+class="active"
+onclick="showPage('home')">
+🏠 Главная
+
+</button>
+
+<button
+id="mapBtn"
+onclick="showPage('map')">
+🗺️ Грузы на карте
+
+</button>
+
+<button
+id="parcelsBtn"
+onclick="showPage('parcels')">
+
+📦 Мои посылки
+
+</button></div><div class="container"><div id="success"
+class="success">
+</div><div id="error"
+class="error-box">
+</div><div id="debug"
+class="debug-box">
+</div><!-- HOME --><div id="home"
+class="page active"><div class="card info-card"><div class="info-icon">
+👤
+</div><div class="info-content"><div class="info-label">
+Ваше имя
+</div><div class="info-value"
+id="clientName">Загрузка...
+
+</div></div></div><div class="card info-card"><div class="info-icon">
+📱
+</div><div class="info-content"><div class="info-label">
+Телефон
+</div><div class="info-value"
+id="clientPhone">Загрузка...
+
+</div></div></div><div class="code-box">
+
+<div class="code-label">
+Ваш клиентский код
+</div>
+
+<div class="code"
+id="clientCode">---
+
+</div>
+
+<button
+class="copy-code-btn"
+onclick="copyClientCode()">
+
+📋 Скопировать клиентский код
+
+</button>
+
+
+<!-- QR BUTTON -->
+
+<button
+class="qr-code-btn"
+onclick="toggleClientQR()">
+
+📱 Мой QR код
+
+</button>
+
+
+<!-- QR CODE -->
+
+<div
+id="clientQRBox"
+class="client-qr-box">
+
+<div class="qr-title">
+📱 Ваш QR код
+</div>
+
+<img
+id="clientQR"
+src=""
+alt="QR Code">
+
+<div class="qr-code-text"
+id="clientQRText">
+</div>
+
+<div class="qr-hint">
+Покажите этот QR-код сотруднику
+для быстрого получения посылки
+</div>
+
+</div>
+
+</div><div class="warehouse"><div class="warehouse-title">
+📦 Адрес склада в Китае
+</div><div class="warehouse-address"
+id="warehouseText">Загрузка...
+
+</div><button
+class="copy-btn"
+onclick="copyAddress()">
+
+📋 Скопировать адрес склада
+
+</button></div><div class="bonus-grid">
+
+<div class="bonus-card">
+    <div class="bonus-icon">
+        💎
+    </div>
+    <div class="bonus-title">
+        Общий заработанный бонус
+    </div>
+    <div class="bonus-value" id="totalBonus">
+        0 сом
+    </div>
+</div>
+
+<div class="bonus-card">
+    <div class="bonus-icon">
+        💰
+    </div>
+    <div class="bonus-title">
+        🎁 Бонус от рефералов
+    </div>
+    <div class="bonus-value" id="bonusValue">
+        0 сом
+    </div>
+</div>
+
+<div class="bonus-card" onclick="showReferrals()" style="cursor:pointer;">
+    <div class="bonus-icon">
+        👥
+    </div>
+
+    <div class="bonus-title">
+        Мои рефералы
+    </div>
+<div class="bonus-value" id="referralCount">
+    0
+</div>
+</div>
+
+</div>
+
+<div id="levelBox" class="level-box newbie">
+    
+<div class="level-title">
+💎 Ваш уровень
+</div><div class="level-value" id="levelValue">
+⏳ Загрузка...
+</div>
+
+<div style="margin-top:10px;font-size:14px;" id="discountValue">
+</div>
+
+<div style="margin-top:5px;font-size:14px;" id="monthPurchase">
+</div>
+
+<div style="margin-top:5px;font-size:14px;" id="activeReferrals">
+</div>
+
+</div>
+
+</div>
+
+<!-- MAP -->
+
+<div id="map" class="page">
+
+    <div class="parcel-header">
+
+        <h2>🗺️ Грузы на карте</h2>
+
+        <p>
+            🚚 Движение грузов Китай → Бишкек → Токмок
+        </p>
+
+    </div>
+
+   <div class="cargo-map">
+
+    <div id="cargoRealMap"></div>
+
+    <div class="live-status">
+        <span class="live-dot"></span>
+        <span>LIVE</span>
+    </div>
+
+    <div
+        class="cargo-map-info"
+        id="cargoMapInfo"
+    >
+        🚚 Загрузка маршрута...
+    </div>
+
+</div>
+
+</div>
+
+<!-- PARCELS -->
+
+<div id="parcels"
+class="page"><div class="parcel-header"><h2>
+📦 Мои посылки
+</h2><p>
+Здесь отображаются все ваши отправления
+</p></div><div class="filters"><button
+class="filter-btn active"
+data-filter="all"
+onclick="setFilter('all')">
+
+Все
+
+</button><button
+class="filter-btn"
+data-filter="china"
+onclick="setFilter('china')">
+
+🇨🇳 Китай
+
+</button><button
+class="filter-btn"
+data-filter="way"
+onclick="setFilter('way')">
+
+🚚 В пути
+
+</button><button
+class="filter-btn"
+data-filter="office"
+onclick="setFilter('office')">
+
+🏢 Офис
+
+</button><button
+class="filter-btn"
+data-filter="issued"
+onclick="setFilter('issued')">
+
+✅ Выдано
+
+</button></div><div id="parcelList"><div class="loading"><div class="spinner"></div>Загрузка посылок...
+
+</div></div></div></div></div><script>
+
+/* =====================================================
+   API
+===================================================== */
+
+const API_URL =
+"https://script.google.com/macros/s/AKfycbwVgYyCu8YuPxqhdkOra1F0FfSENe44ys-Ad_wRdQp3CfuR2ISzlWZ4Irt7_IFz3a_2/exec";
+
+
+let currentFilter = "all";
+
+let allParcels = [];
+
+
+/* =====================================================
+   SHOW PAGE
+===================================================== */
+
+function showPage(id){
+
+document
+.querySelectorAll(".page")
+.forEach(function(page){
+
+page.classList.remove("active");
+
+});
+
+
+const page =
+document.getElementById(id);
+
+
+if(page){
+
+page.classList.add("active");
+
+}
+
+
+document
+.querySelectorAll(".main-nav button")
+.forEach(function(btn){
+
+btn.classList.remove("active");
+
+});
+
+if(id === "home"){
+
+    document
+    .getElementById("homeBtn")
+    .classList.add("active");
+
+}
+
+
+if(id === "map"){
+
+    document
+    .getElementById("mapBtn")
+    .classList.add("active");
+
+}
+
+
+if(id === "parcels"){
+
+    document
+    .getElementById("parcelsBtn")
+    .classList.add("active");
+
+}
+
+}
+
+
+/* =====================================================
+   FILTER
+===================================================== */
+
+function setFilter(type){
+
+currentFilter = type;
+
+
+document
+.querySelectorAll(".filter-btn")
+.forEach(function(btn){
+
+btn.classList.remove("active");
+
+});
+
+
+const activeBtn =
+document.querySelector(
+'.filter-btn[data-filter="' +
+type +
+'"]'
+);
+
+
+if(activeBtn){
+
+activeBtn.classList.add("active");
+
+}
+
+
+renderParcels();
+
+}
+
+
+/* =====================================================
+   GET TELEGRAM ID
+===================================================== */
+
+function getTG(){
+
+try{
+
+if(
+window.Telegram &&
+Telegram.WebApp
+){
+
+Telegram.WebApp.ready();
+
+Telegram.WebApp.expand();
+
+
+const user =
+Telegram.WebApp
+.initDataUnsafe
+?.user;
+
+
+if(
+user &&
+user.id
+){
+
+return String(
+user.id
+);
+
+}
+
+}
+
+}
+
+catch(error){
+
+console.error(
+"Telegram error:",
+error
+);
+
+}
+
+
+/* URL PARAMETER FALLBACK */
+
+const params =
+new URLSearchParams(
+window.location.search
+);
+
+const urlTG =
+params.get("tg_id");
+
+
+if(urlTG){
+
+return String(
+urlTG
+).trim();
+
+}
+
+
+return null;
+
+}
+
+
+/* =====================================================
+   DEBUG
+===================================================== */
+
+function showDebug(message){
+
+console.log(
+message
+);
+
+const box =
+document.getElementById(
+"debug"
+);
+
+if(box){
+
+box.innerText =
+message;
+
+box.style.display =
+"block";
+
+}
+
+}
+
+
+/* =====================================================
+   COPY TEXT
+===================================================== */
+
+function copyText(text){
+
+if(
+navigator.clipboard &&
+window.isSecureContext
+){
+
+return navigator.clipboard
+.writeText(text);
+
+}
+
+
+return new Promise(function(resolve,reject){
+
+const textarea =
+document.createElement("textarea");
+
+textarea.value =
+text;
+
+textarea.style.position =
+"fixed";
+
+textarea.style.opacity =
+"0";
+
+document.body.appendChild(
+textarea
+);
+
+textarea.focus();
+
+textarea.select();
+
+
+try{
+
+document.execCommand(
+"copy"
+);
+
+document.body.removeChild(
+textarea
+);
+
+resolve();
+
+}
+
+catch(error){
+
+document.body.removeChild(
+textarea
+);
+
+reject(error);
+
+}
+
+});
+
+}
+
+
+/* =====================================================
+   COPY ADDRESS
+===================================================== */
+
+function copyAddress(){
+
+const element =
+document.getElementById(
+"warehouseText"
+);
+
+
+const text =
+element
+? element.innerText.trim()
+: "";
+
+
+if(
+!text ||
+text === "Загрузка..." ||
+text === "Нет данных"
+){
+
+showError(
+"⚠️ Адрес склада отсутствует."
+);
+
+return;
+
+}
+
+
+copyText(text)
+
+.then(function(){
+
+showSuccess(
+"✅ Адрес склада скопирован"
+);
+
+})
+
+.catch(function(){
+
+alert(text);
+
+});
+
+}
+
+
+/* =====================================================
+   COPY CLIENT CODE
+===================================================== */
+
+function copyClientCode(){
+
+const element =
+document.getElementById(
+"clientCode"
+);
+
+
+const code =
+element
+? element.innerText.trim()
+: "";
+
+
+if(
+!code ||
+code === "---" ||
+code === "Загрузка..."
+){
+
+showError(
+"⚠️ Клиентский код ещё не загружен."
+);
+
+return;
+
+}
+
+
+copyText(code)
+
+.then(function(){
+
+showSuccess(
+"✅ Клиентский код скопирован"
+);
+
+})
+
+.catch(function(){
+
+alert(code);
+
+});
+
+}
+/* =====================================================
+   📱 SHOW / HIDE CLIENT QR
+===================================================== */
+
+function toggleClientQR(){
+
+    const qrBox =
+        document.getElementById(
+            "clientQRBox"
+        );
+
+    const qrImage =
+        document.getElementById(
+            "clientQR"
+        );
+
+    const qrText =
+        document.getElementById(
+            "clientQRText"
+        );
+
+    const codeElement =
+        document.getElementById(
+            "clientCode"
+        );
+
+
+    if(
+        !qrBox ||
+        !qrImage ||
+        !codeElement
+    ){
+        return;
+    }
+
+
+    const clientCode =
+        String(
+            codeElement.innerText || ""
+        )
+        .trim()
+        .toUpperCase();
+
+
+    if(
+        !clientCode ||
+        clientCode === "---" ||
+        clientCode === "ЗАГРУЗКА..."
+    ){
+
+        showError(
+            "⚠️ Клиентский код ещё не загружен."
+        );
+
+        return;
+
+    }
+
+
+    const qrURL =
+        "https://quickchart.io/qr?text=" +
+        encodeURIComponent(
+            clientCode
+        ) +
+        "&size=300";
+
+
+    qrImage.src =
+        qrURL;
+
+
+    qrText.innerText =
+        clientCode;
+
+
+    qrBox.classList.toggle(
+        "show"
+    );
+
+}
+    
+
+/* =====================================================
+   SUCCESS
+===================================================== */
+
+function showSuccess(message){
+
+const box =
+document.getElementById(
+"success"
+);
+
+
+if(!box){
+
+return;
+
+}
+
+
+box.innerText =
+message;
+
+box.style.display =
+"block";
+
+
+setTimeout(function(){
+
+box.style.display =
+"none";
+
+},3000);
+
+}
+
+
+/* =====================================================
+   ERROR
+===================================================== */
+
+function showError(message){
+
+const box =
+document.getElementById(
+"error"
+);
+
+
+if(!box){
+
+return;
+
+}
+
+
+box.innerText =
+message;
+
+box.style.display =
+"block";
+
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+function getStatus(item){
+
+const status =
+String(
+item.status ||
+""
+)
+.toLowerCase()
+.trim();
+
+
+if(
+status.includes("кита") ||
+status.includes("китай")
+){
+
+return {
+key:"china",
+text:"🇨🇳 На складе в Китае"
+};
+
+}
+
+
+if(
+status.includes("путь") ||
+status.includes("пути")
+){
+
+return {
+key:"way",
+text:"🚚 В пути"
+};
+
+}
+
+
+if(
+status.includes("офис")
+){
+
+return {
+key:"office",
+text:"🏢 В офисе"
+};
+
+}
+
+
+if(
+status.includes("выдан")
+){
+
+return {
+key:"issued",
+text:"✅ Выдано"
+};
+
+}
+
+
+return {
+key:"other",
+text:"⏳ Обработка"
+};
+
+}
+
+
+/* =====================================================
+   LOAD CLIENT
+===================================================== */
+
+function loadClient(){
+
+const tg_id =
+getTG();
+
+
+showDebug(
+"Telegram ID: " +
+(tg_id || "НЕ НАЙДЕН")
+);
+
+
+if(!tg_id){
+
+showError(
+"⚠️ Telegram ID не найден. Откройте личный кабинет через Telegram."
+);
+
+return;
+
+}
+
+
+const url =
+API_URL +
+"?action=profile&tg_id=" +
+encodeURIComponent(
+tg_id
+);
+
+
+console.log(
+"PROFILE URL:",
+url
+);
+
+
+fetch(url)
+
+.then(function(response){
+
+if(!response.ok){
+
+throw new Error(
+"HTTP " +
+response.status
+);
+
+}
+
+return response.text();
+
+})
+
+.then(function(text){
+
+console.log(
+"PROFILE RAW:",
+text
+);
+
+
+let data;
+
+try{
+
+data =
+JSON.parse(
+text
+);
+
+}
+
+catch(error){
+
+throw new Error(
+"API вернул неправильный JSON: " +
+text
+);
+
+}
+
+
+console.log(
+"PROFILE DATA:",
+data
+);
+
+
+if(
+!data ||
+data.status !== "ok"
+){
+
+throw new Error(
+"Клиент не найден. API ответ: " +
+JSON.stringify(
+data
+)
+);
+
+}
+
+
+/* NAME */
+
+document
+.getElementById(
+"clientName"
+)
+.innerText =
+data.name ||
+"-";
+
+
+/* PHONE */
+
+document
+.getElementById(
+"clientPhone"
+)
+.innerText =
+data.phone ||
+"Нет данных";
+
+
+/* CLIENT CODE */
+
+document
+.getElementById(
+"clientCode"
+)
+.innerText =
+data.client_code ||
+"---";
+
+
+/* ОБЩИЙ ЗАРАБОТАННЫЙ БОНУС — G */
+
+document
+.getElementById(
+"totalBonus"
+)
+.innerText =
+(
+Number(
+data.balance
+) || 0
+) +
+" сом";
+
+/* ТЕКУЩИЙ БОНУС — H */
+
+document
+.getElementById(
+"bonusValue"
+)
+.innerText =
+(
+Number(
+data.referral_bonus
+) || 0
+) +
+" сом";
+
+/* МОИ РЕФЕРАЛЫ — N */
+
+document
+.getElementById(
+"referralCount"
+)
+.innerText =
+Number(
+data.referral_count
+) || 0;
+/* WAREHOUSE */
+
+document
+.getElementById(
+"warehouseText"
+)
+.innerText =
+data.address_warehouse ||
+"Нет данных";
+
+
+/* LEVEL */
+
+const level =
+data.referral_level ||
+"🥉 Бронза";
+
+
+document
+.getElementById(
+"levelValue"
+)
+.innerText =
+level;
+
+
+/* DISCOUNT */
+
+document
+.getElementById(
+"discountValue"
+)
+.innerText =
+"🎁 Ваша скидка: " +
+(Number(data.discount_percent) || 0)
++
+"%";
+
+
+/* MONTH PURCHASE */
+
+document
+.getElementById(
+"monthPurchase"
+)
+.innerText =
+"📊 Прошлый месяц: " +
+(Number(data.monthly_purchase) || 0)
++
+" сом";
+
+
+/* ACTIVE REFERRALS */
+
+document
+.getElementById(
+"activeReferrals"
+)
+.innerText =
+"👥 Активные клиенты: " +
+(Number(data.qualified_referrals) || 0);
+
+
+/* LOAD PARCELS */
+
+loadParcels(
+tg_id
+);document
+.getElementById(
+"discountValue"
+)
+.innerText =
+"🎁 Ваша скидка: " +
+(Number(data.discount_percent) || 0)
++
+"%";
+
+
+document
+.getElementById(
+"monthPurchase"
+)
+.innerText =
+"📊 Прошлый месяц: " +
+(Number(data.monthly_purchase) || 0)
++
+" сом";
+
+
+
+document
+.getElementById(
+"activeReferrals"
+)
+.innerText =
+"👥 Активные клиенты: " +
+(data.qualified_referrals || 0);
+document
+.getElementById(
+"discountValue"
+)
+.innerText =
+"🎁 Ваша скидка: " +
+(Number(data.discount_percent) || 0)
++
+"%";
+
+
+document
+.getElementById(
+"monthPurchase"
+)
+.innerText =
+"📊 Прошлый месяц: " +
+(Number(data.monthly_purchase) || 0)
++
+" сом";
+
+
+document
+.getElementById(
+"activeReferrals"
+)
+.innerText =
+"👥 Активные клиенты: " +
+(Number(data.qualified_referrals) || 0);
+
+/* LOAD PARCELS */
+
+loadParcels(
+tg_id
+);
+
+})
+
+.catch(function(error){
+
+console.error(
+"PROFILE ERROR:",
+error
+);
+
+
+showError(
+"❌ " +
+error.message
+);
+
+});
+
+}
+
+
+/* =====================================================
+   LOAD PARCELS
+===================================================== */
+
+function loadParcels(tg_id){
+
+const url =
+API_URL +
+"?action=all&tg_id=" +
+encodeURIComponent(tg_id);
+
+console.log(
+"PARCEL URL:",
+url
+);
+
+fetch(url)
+
+.then(function(response){
+
+if(!response.ok){
+
+throw new Error(
+"HTTP " +
+response.status
+);
+
+}
+
+return response.text();
+
+})
+
+.then(function(text){
+
+console.log(
+"PARCEL RAW:",
+text
+);
+
+let data;
+
+try{
+
+data =
+JSON.parse(text);
+
+}
+
+catch(error){
+
+throw new Error(
+"Неверный JSON посылок: " +
+text
+);
+
+}
+
+console.log(
+"PARCEL DATA:",
+data
+);
+
+
+if(
+!data ||
+data.status !== "ok"
+){
+
+allParcels = [];
+
+renderParcels();
+
+return;
+
+}
+
+
+allParcels = [];
+
+
+/* =====================================================
+   🏢 OFFICE
+===================================================== */
+
+if(
+Array.isArray(data.office)
+){
+
+data.office.forEach(
+function(item){
+
+allParcels.push({
+
+track:
+item.track ||
+item.трек ||
+"",
+
+status:
+"office",
+
+statusText:
+"🏢 В офисе",
+
+price:
+item.price !== undefined
+? item.price
+: item.цена,
+
+send_date:
+item.date_sent ||
+item.дата_отправлена ||
+"",
+
+expected:
+item.date_arrived ||
+item.дата_прибытия ||
+""
+
+});
+
+});
+
+}
+
+
+/* =====================================================
+   🚚 WAY
+===================================================== */
+
+if(
+Array.isArray(data.way)
+){
+
+data.way.forEach(
+function(item){
+
+const st =
+getStatus(item);
+
+allParcels.push({
+
+track:
+item.track ||
+item.трек ||
+"",
+
+status:
+st.key,
+
+statusText:
+st.text,
+
+price:
+item.price !== undefined
+? item.price
+: item.цена,
+
+send_date:
+item.date_sent ||
+item.дата_отправлена ||
+"",
+
+expected:
+item.date_arrived ||
+item.дата_прибытия ||
+""
+
+});
+
+});
+
+}
+
+
+/* =====================================================
+   🇨🇳 CHINA
+===================================================== */
+
+if(
+Array.isArray(data.china)
+){
+
+data.china.forEach(
+function(item){
+
+allParcels.push({
+
+track:
+item.track ||
+item.трек ||
+"",
+
+status:
+"china",
+
+statusText:
+"🇨🇳 На складе в Китае",
+
+price:
+item.price !== undefined
+? item.price
+: item.цена,
+
+send_date:
+item.date_sent ||
+item.дата_отправлена ||
+"",
+
+expected:
+item.date_arrived ||
+item.дата_прибытия ||
+""
+
+});
+
+});
+
+}
+
+
+/* =====================================================
+   ✅ ISSUED / ВЫДАНО
+===================================================== */
+
+if(
+Array.isArray(data.выдан)
+){
+
+data.выдан.forEach(
+function(item){
+
+allParcels.push({
+
+track:
+item.трек ||
+item.track ||
+"",
+
+status:
+"issued",
+
+statusText:
+"✅ Выдано",
+
+price:
+item.цена !== undefined
+? item.цена
+: item.price,
+
+send_date:
+item.дата_отправлена ||
+item.date_sent ||
+"",
+
+expected:
+item.дата_прибытия ||
+item.date_arrived ||
+""
+
+});
+
+});
+
+}
+
+
+/* =====================================================
+   🔍 DEBUG
+===================================================== */
+
+console.log(
+"ВСЕ ПОСЫЛКИ:",
+allParcels
+);
+
+console.log(
+"ВЫДАНО:",
+allParcels.filter(
+function(item){
+
+return item.status === "issued";
+
+}
+)
+);
+
+
+/* =====================================================
+   📦 RENDER
+===================================================== */
+
+renderParcels();
+
+renderCargoMap();
+
+})
+
+.catch(function(error){
+
+console.error(
+"PARCEL ERROR:",
+error
+);
+
+allParcels = [];
+
+renderParcels();
+
+});
+
+}
+/* =====================================================
+   REAL CARGO MAP
+===================================================== */
+
+let cargoMapInstance = null;
+let cargoTruckMarkers = [];
+let cargoAnimationTimer = null;
+
+
+/* Гуанчжоу */
+
+const GUANGZHOU = [
+    23.1291,
+    113.2644
+];
+
+
+/* Бишкек */
+
+const BISHKEK = [
+    42.8746,
+    74.5698
+];
+
+
+/* Токмок */
+
+const TOKMOK = [
+    42.8419,
+    75.3015
+];
+
+
+/* =====================================================
+   RENDER CARGO MAP
+===================================================== */
+
+function renderCargoMap(){
+
+    const mapElement =
+        document.getElementById("cargoRealMap");
+
+    if(!mapElement){
+        return;
+    }
+
+    if(typeof L === "undefined"){
+
+        console.error(
+            "Leaflet не загружен"
+        );
+
+        return;
+    }
+
+
+    if(cargoMapInstance){
+
+        cargoMapInstance.remove();
+
+        cargoMapInstance = null;
+
+    }
+
+
+    mapElement.innerHTML = "";
+
+
+    cargoMapInstance =
+        L.map(
+            "cargoRealMap"
+        );
+
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            maxZoom:19,
+
+            attribution:
+                "&copy; OpenStreetMap contributors"
+        }
+    ).addTo(
+        cargoMapInstance
+    );
+
+
+    const routePoints = [
+
+    GUANGZHOU,
+
+    [23.35,113.05],
+    [24.10,112.80],
+    [24.85,112.50],
+    [25.60,111.95],
+    [26.35,111.30],
+    [27.10,110.65],
+    [27.85,109.95],
+    [28.60,109.20],
+    [29.35,108.45],
+    [30.10,107.65],
+    [30.85,106.85],
+    [31.60,106.00],
+    [32.35,105.15],
+    [33.10,104.25],
+    [33.85,103.35],
+    [34.60,102.45],
+    [35.35,101.50],
+    [36.10,100.50],
+    [36.85,99.50],
+    [37.55,98.45],
+    [38.20,97.35],
+    [38.80,96.15],
+    [39.35,94.90],
+    [39.80,93.55],
+    [40.20,92.10],
+    [40.55,90.55],
+    [40.85,88.90],
+    [41.10,87.20],
+    [41.35,85.50],
+    [41.60,83.80],
+    [41.85,82.10],
+    [42.05,80.60],
+    [42.25,79.10],
+    [42.45,77.60],
+    [42.60,76.10],
+
+    BISHKEK,
+
+    TOKMOK
+
+];
+
+
+    const route =
+        L.polyline(
+            routePoints,
+            {
+                color:"#ff3b4d",
+                weight:5,
+                opacity:0.85,
+                dashArray:"10 8"
+            }
+        ).addTo(
+            cargoMapInstance
+        );
+
+
+    cargoMapInstance.fitBounds(
+        route.getBounds(),
+        {
+            padding:[25,25]
+        }
+    );
+
+
+    addCargoLocation(
+        GUANGZHOU,
+        "🇨🇳",
+        "Гуанчжоу",
+        "Склад"
+    );
+
+
+    addCargoLocation(
+        BISHKEK,
+        "🇰🇬",
+        "Бишкек",
+        "Основной склад"
+    );
+
+
+    addCargoLocation(
+        TOKMOK,
+        "📍",
+        "Токмок",
+        "Пункт выдачи"
+    );
+
+
+    const wayParcels =
+        allParcels.filter(
+            function(item){
+
+                return item.status === "way";
+
+            }
+        );
+
+
+    if(
+        wayParcels.length > 0
+    ){
+
+        animateCargoTrucks(
+            wayParcels,
+            routePoints
+        );
+
+    }
+
+
+    const info =
+        document.getElementById(
+            "cargoMapInfo"
+        );
+
+
+    if(info){
+
+        if(
+            wayParcels.length > 0
+        ){
+
+            info.innerHTML =
+                "🚚 В пути: <strong>" +
+                wayParcels.length +
+                "</strong> отправлений";
+
+        }else{
+
+            info.innerHTML =
+                "📦 Сейчас грузов в пути нет";
+
+        }
+
+    }
+
+}
+
+
+/* =====================================================
+   LOCATION
+===================================================== */
+
+function addCargoLocation(
+    position,
+    emoji,
+    title,
+    text
+){
+
+    const icon =
+        L.divIcon({
+
+            className:"",
+
+            html:
+                '<div class="cargo-marker">' +
+                emoji +
+                '</div>',
+
+            iconSize:[42,42],
+
+            iconAnchor:[21,21]
+
+        });
+
+
+    L.marker(
+        position,
+        {
+            icon:icon
+        }
+    )
+    .addTo(
+        cargoMapInstance
+    )
+    .bindPopup(
+        "<b>" +
+        title +
+        "</b><br>" +
+        text
+    );
+
+}
+
+/* =====================================================
+   CARGO MOVEMENT — 10 КҮНДҮК РЕАЛДУУ ЖҮРҮШ
+===================================================== */
+
+function animateCargoTrucks(parcels, routePoints){
+
+    /* Эски машиналарды тазалайбыз */
+
+    cargoTruckMarkers.forEach(function(marker){
+        marker.remove();
+    });
+
+    cargoTruckMarkers = [];
+
+    if(cargoAnimationTimer){
+        clearInterval(cargoAnimationTimer);
+        cargoAnimationTimer = null;
+    }
+
+    if(!parcels || parcels.length === 0){
+        return;
+    }
+
+
+    /* =================================================
+       1. ЖҮКТӨРДҮ ДАТА БОЮНЧА ТОПТОЙБУЗ
+    ================================================= */
+
+    const groups = {};
+
+    parcels.forEach(function(parcel){
+
+        const date =
+            String(parcel.send_date || "").trim();
+
+        if(!date){
+            return;
+        }
+
+        if(!groups[date]){
+            groups[date] = [];
+        }
+
+        groups[date].push(parcel);
+
+    });
+
+
+    /* =================================================
+       2. ДАТАЛАРДЫ ЭСКИ → ЖАҢЫ
+    ================================================= */
+
+    const dates =
+        Object.keys(groups).sort(function(a,b){
+
+            const pa = a.split(".");
+            const pb = b.split(".");
+
+            const da =
+                new Date(
+                    Number(pa[2]),
+                    Number(pa[1]) - 1,
+                    Number(pa[0])
+                );
+
+            const db =
+                new Date(
+                    Number(pb[2]),
+                    Number(pb[1]) - 1,
+                    Number(pb[0])
+                );
+
+            return da - db;
+
+        });
+
+
+    /* =================================================
+       3. БҮГҮНКҮ КҮН
+    ================================================= */
+
+    const today =
+        new Date();
+
+    today.setHours(
+        0,0,0,0
+    );
+
+
+    /* =================================================
+       4. БИР МАШИНА = БИР ДАТА
+    ================================================= */
+
+    dates.forEach(function(date,index){
+
+        const count =
+            groups[date].length;
+
+
+        const parts =
+            date.split(".");
+
+
+        if(parts.length !== 3){
+            return;
+        }
+
+
+        const sendDate =
+            new Date(
+
+                Number(parts[2]),
+
+                Number(parts[1]) - 1,
+
+                Number(parts[0])
+
+            );
+
+
+        sendDate.setHours(
+            0,0,0,0
+        );
+
+
+        /* =================================================
+           КАНЧА КҮН ӨТТҮ
+        ================================================= */
+
+        const diffMs =
+            today.getTime() -
+            sendDate.getTime();
+
+
+        let daysPassed =
+            Math.floor(
+                diffMs /
+                86400000
+            );
+
+
+        if(daysPassed < 0){
+            daysPassed = 0;
+        }
+
+
+        /*
+           10 күндө Кытай → Бишкек
+        */
+
+        /* =================================================
+   РЕАЛДУУ ПОЗИЦИЯ — КЫТАЙ → БИШКЕК
+   10 КҮНДӨ БИШКЕККЕ ЖЕТЕТ
+================================================= */
+
+const TOTAL_DAYS = 10;
+
+let progress =
+    daysPassed / TOTAL_DAYS;
+
+
+/* Жаңы чыккан жүк Кытайда */
+
+if(progress < 0.02){
+    progress = 0.02;
+}
+
+
+/* 10 күн же андан көп болсо
+   Бишкекте токтойт */
+
+if(progress >= 1){
+    progress = 1;
+}
+
+
+        /* =================================================
+           МАШИНА ИКОНКАСЫ
+        ================================================= */
+
+        const icon =
+            L.divIcon({
+
+                className:
+                    "cargo-date-truck",
+
+                html:
+
+                    '<div style="' +
+
+                    'background:#ff3b4d;' +
+
+                    'border:3px solid #fff;' +
+
+                    'border-radius:18px;' +
+
+                    'padding:5px 9px;' +
+
+                    'color:#fff;' +
+
+                    'font-weight:900;' +
+
+                    'font-size:13px;' +
+
+                    'box-shadow:' +
+                    '0 4px 14px rgba(0,0,0,.35);' +
+
+                    'white-space:nowrap;' +
+
+                    '">' +
+
+                    '🚚 ' +
+                    count +
+
+                    '</div>',
+
+                iconSize:null,
+
+                iconAnchor:[
+                    30,
+                    20
+                ]
+
+            });
+
+
+        /* =================================================
+           МАШИНАНЫ КАРТАГА КОЮУ
+        ================================================= */
+
+        const marker =
+            L.marker(
+
+                getPositionOnRoute(
+                    routePoints,
+                    progress
+                ),
+
+                {
+
+                    icon:icon,
+
+                    zIndexOffset:
+                        2000 - index
+
+                }
+
+            ).addTo(
+                cargoMapInstance
+            );
+
+
+        /* =================================================
+           TOOLTIP
+        ================================================= */
+
+        marker.bindTooltip(
+
+            "🚚 <b>" +
+            count +
+            " грузов</b>" +
+
+            "<br>📅 " +
+            date +
+
+            "<br>⏱️ " +
+            daysPassed +
+            " күн жолдо",
+
+            {
+
+                direction:"top",
+
+                offset:[
+                    0,
+                    -20
+                ]
+
+            }
+
+        );
+
+
+        marker._cargoProgress =
+            progress;
+
+
+        marker._cargoDate =
+            date;
+
+
+        marker._cargoCount =
+            count;
+
+
+        marker._daysPassed =
+            daysPassed;
+
+
+        cargoTruckMarkers.push(
+            marker
+        );
+
+    });
+
+
+    /* =================================================
+       5. ӨТӨ ЖАЙ КЫЙМЫЛ
+    ================================================= */
+
+    const SPEED =
+        0.000004;
+
+
+    function moveTrucks(){
+
+        cargoTruckMarkers.forEach(
+            function(marker){
+
+                /*
+                   10 күнгө жеткен жүк
+                   Бишкекке жакын жерде токтойт
+                */
+
+                if(
+                    marker._daysPassed >= 10
+                ){
+
+                    return;
+
+                }
+
+
+                marker._cargoProgress +=
+                    SPEED;
+
+
+                /*
+                   Бишкекке жеткенде токтойт
+                */
+
+                if(
+                    marker._cargoProgress >= 0.97
+                ){
+
+                    marker._cargoProgress =
+                        0.97;
+
+                }
+
+
+                const position =
+                    getPositionOnRoute(
+
+                        routePoints,
+
+                        marker._cargoProgress
+
+                    );
+
+
+                marker.setLatLng(
+                    position
+                );
+
+            }
+        );
+
+    }
+
+
+    moveTrucks();
+
+
+    cargoAnimationTimer =
+        setInterval(
+
+            moveTrucks,
+
+            100
+
+        );
+
+}
+/* =====================================================
+   POSITION
+===================================================== */
+
+function getPositionOnRoute(
+    points,
+    progress
+){
+
+    const totalSegments =
+        points.length - 1;
+
+
+    const exact =
+        progress *
+        totalSegments;
+
+
+    let segment =
+        Math.floor(
+            exact
+        );
+
+
+    if(
+        segment >= totalSegments
+    ){
+
+        segment =
+            totalSegments - 1;
+
+    }
+
+
+    const localProgress =
+        exact -
+        segment;
+
+
+    const start =
+        points[segment];
+
+
+    const end =
+        points[segment + 1];
+
+
+    const lat =
+        start[0] +
+        (
+            end[0] -
+            start[0]
+        ) *
+        localProgress;
+
+
+    const lng =
+        start[1] +
+        (
+            end[1] -
+            start[1]
+        ) *
+        localProgress;
+
+
+    return [
+        lat,
+        lng
+    ];
+
+}
+
+
+/* =====================================================
+   RENDER PARCELS
+===================================================== */
+
+function renderParcels(){
+
+const container =
+document.getElementById(
+"parcelList"
+);
+
+
+if(!container){
+
+return;
+
+}
+
+
+const filtered =
+allParcels.filter(
+function(item){
+
+if(
+currentFilter ===
+"all"
+){
+
+return true;
+
+}
+
+
+return (
+item.status ===
+currentFilter
+);
+
+}
+);
+
+
+if(
+filtered.length ===
+0
+){
+
+container.innerHTML =
+
+'<div class="empty">' +
+
+'<div class="empty-icon">📦</div>' +
+
+'<div>Нет посылок</div>' +
+
+'</div>';
+
+return;
+
+}
+
+
+let html = "";
+
+
+filtered.forEach(
+function(item){
+
+html +=
+
+'<div class="parcel-card">' +
+
+'<div class="parcel-top">' +
+
+'<div class="parcel-track">' +
+
+'📦 ' +
+
+escapeHtml(
+item.track ||
+"-"
+) +
+
+'</div>' +
+
+'<div class="status-badge">' +
+
+escapeHtml(
+item.statusText ||
+"⏳ Обработка"
+) +
+
+'</div>' +
+
+'</div>' +
+
+'<div class="parcel-info">' +
+
+'<div class="parcel-info-item">' +
+
+'<div class="parcel-info-label">' +
+'💰 Стоимость' +
+'</div>' +
+
+'<div class="parcel-info-value">' +
+
+escapeHtml(
+String(
+item.price ||
+0
+)
+) +
+
+' сом' +
+
+'</div>' +
+
+'</div>' +
+
+'<div class="parcel-info-item">' +
+
+'<div class="parcel-info-label">' +
+'📅 Дата отправки' +
+'</div>' +
+
+'<div class="parcel-info-value">' +
+
+escapeHtml(
+item.send_date ||
+"-"
+) +
+
+'</div>' +
+
+'</div>' +
+
+'<div class="parcel-info-item">' +
+
+'<div class="parcel-info-label">' +
+'⏳ Ожидаемое прибытие' +
+'</div>' +
+
+'<div class="parcel-info-value">' +
+
+escapeHtml(
+item.expected ||
+"-"
+) +
+
+'</div>' +
+
+'</div>' +
+
+'</div>' +
+
+'</div>';
+
+}
+);
+
+
+container.innerHTML =
+html;
+
+}
+
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
+function escapeHtml(value){
+
+return String(
+value
+)
+
+.replace(
+/&/g,
+"&amp;"
+)
+
+.replace(
+/</g,
+"&lt;"
+)
+
+.replace(
+/>/g,
+"&gt;"
+)
+
+.replace(
+/"/g,
+"&quot;"
+)
+
+.replace(
+/'/g,
+"&#039;"
+);
+
+}
+
+/* =====================================================
+   START APP
+===================================================== */
+
+window.addEventListener(
+"load",
+function(){
+
+    setTimeout(
+        function(){
+
+            loadClient();
+
+        },
+        300
+    );
+
+});
+
+
+/* =====================================================
+   SHOW REFERRALS — МОИ РЕФЕРАЛЫ
+===================================================== */
+
+function showReferrals(){
+
+    const tg_id = getTG();
+
+    if(!tg_id){
+
+        showError(
+            "⚠️ Telegram ID не найден."
+        );
+
+        return;
+
+    }
+
+
+    const url =
+        API_URL +
+        "?action=referrals&tg_id=" +
+        encodeURIComponent(tg_id);
+
+
+    fetch(url)
+
+    .then(function(response){
+
+        if(!response.ok){
+
+            throw new Error(
+                "HTTP " +
+                response.status
+            );
+
+        }
+
+        return response.json();
+
+    })
+
+    .then(function(data){
+
+        console.log(
+            "REFERRALS DATA:",
+            data
+        );
+
+
+        if(
+            !data ||
+            data.status !== "ok"
+        ){
+
+            throw new Error(
+                "Рефералы не найдены"
+            );
+
+        }
+
+
+        if(
+            !data.referrals ||
+            data.referrals.length === 0
+        ){
+
+            alert(
+                "👥 У вас пока нет приглашённых клиентов."
+            );
+
+            return;
+
+        }
+
+
+        let text =
+            "👥 Мои рефералы\n\n" +
+
+            "Всего приглашено: " +
+            data.count +
+            "\n\n";
+
+
+        data.referrals.forEach(
+            function(referral, index){
+
+                text +=
+
+                    (index + 1) +
+                    ". " +
+
+                    (referral.name ||
+                    "Без имени") +
+
+                    "\n📱 " +
+
+                    (referral.phone ||
+                    "Нет телефона") +
+
+                    "\n🆔 Код: " +
+
+                    (referral.client_code ||
+                    "---") +
+
+                    "\n\n";
+
+            }
+        );
+
+
+        alert(
+            text
+        );
+
+    })
+
+    .catch(function(error){
+
+        console.error(
+            "REFERRALS ERROR:",
+            error
+        );
+
+        showError(
+            "❌ " +
+            error.message
+        );
+
+   });
+
+}
+
+
+
+
+</script>
+
+</body>
+
+</html>
