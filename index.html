@@ -760,6 +760,136 @@ body{
     font-size:25px;
     box-shadow:0 5px 16px rgba(255,59,77,0.45);
 }
+ /* ЕДУ ЗА ПОСЫЛКОЙ */
+
+.pickup-card{
+    background:linear-gradient(135deg,#fff1f3,#ffffff);
+    border:1px solid #ffd5da;
+    border-radius:20px;
+    padding:18px;
+    margin-bottom:15px;
+    box-shadow:0 5px 18px rgba(255,59,77,.08);
+}
+
+.pickup-title{
+    font-size:17px;
+    font-weight:900;
+    color:#222;
+}
+
+.pickup-subtitle{
+    font-size:12px;
+    color:#888;
+    margin-top:7px;
+    line-height:1.5;
+}
+
+.pickup-btn{
+    width:100%;
+    margin-top:14px;
+    background:#ff3b4d;
+    color:#fff;
+    border:0;
+    padding:15px;
+    border-radius:14px;
+    font-size:14px;
+    font-weight:900;
+    box-shadow:0 5px 14px #ff3b4d30;
+}
+
+.pickup-btn:active{
+    transform:scale(.98);
+}
+
+/* УВЕДОМЛЕНИЯ */
+
+.notify-card{
+    background:#fff;
+    border:1px solid #f0f0f0;
+    border-radius:18px;
+    padding:17px;
+    margin-bottom:15px;
+    box-shadow:0 5px 18px rgba(0,0,0,.05);
+}
+
+.notify-title{
+    font-size:17px;
+    font-weight:900;
+    margin-bottom:7px;
+}
+
+.notify-subtitle{
+    font-size:12px;
+    color:#888;
+    line-height:1.5;
+    margin-bottom:15px;
+}
+
+.notify-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:14px 0;
+    border-top:1px solid #f0f0f0;
+}
+
+.notify-label{
+    font-size:13px;
+    font-weight:700;
+}
+
+.notify-switch{
+    position:relative;
+    width:48px;
+    height:27px;
+    flex-shrink:0;
+}
+
+.notify-switch input{
+    display:none;
+}
+
+.notify-slider{
+    position:absolute;
+    inset:0;
+    background:#ccc;
+    border-radius:30px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.notify-slider:before{
+    content:"";
+    position:absolute;
+    width:21px;
+    height:21px;
+    left:3px;
+    top:3px;
+    background:#fff;
+    border-radius:50%;
+    transition:.2s;
+    box-shadow:0 2px 5px #0002;
+}
+
+.notify-switch input:checked + .notify-slider{
+    background:#ff3b4d;
+}
+
+.notify-switch input:checked + .notify-slider:before{
+    transform:translateX(21px);
+}
+
+.notify-save{
+    width:100%;
+    background:#ff3b4d;
+    color:white;
+    border:0;
+    border-radius:13px;
+    padding:14px;
+    font-weight:900;
+    margin-top:12px;
+}   
 </style></head><body><div class="app">
 
 <!-- HEADER -->
@@ -920,8 +1050,20 @@ onclick="copyAddress()">
 
 📋 Скопировать адрес склада
 
-</button></div><div class="bonus-grid">
+</button></div>
 
+<div class="pickup-card">
+    <div class="pickup-title">🚗 Еду за посылкой</div>
+    <div class="pickup-subtitle">
+        Сообщите нам заранее, что вы направляетесь за посылкой.
+        Мы подготовим ваш заказ к выдаче.
+    </div>
+    <button class="pickup-btn" onclick="requestPickup()">
+        🚗 Я еду за посылкой
+    </button>
+</div>
+
+<div class="bonus-grid">
 <div class="bonus-card">
     <div class="bonus-icon">
         💎
@@ -1067,8 +1209,7 @@ onclick="setFilter('issued')">
 ===================================================== */
 
 const API_URL =
-"https://script.google.com/macros/s/AKfycbwVgYyCu8YuPxqhdkOra1F0FfSENe44ys-Ad_wRdQp3CfuR2ISzlWZ4Irt7_IFz3a_2/exec";
-
+https://script.google.com/macros/s/AKfycbyekZVKNUhjoyHB4y9HiKya3o5ug2cXFGL9s4EyEK5i3WeyL147D-4m4jsBFJE-Q4EL/exec
 
 let currentFilter = "all";
 
@@ -3405,7 +3546,48 @@ function showReferrals(){
 }
 
 
+/* 🚗 ЕДУ ЗА ПОСЫЛКОЙ */
 
+function requestPickup(){
+
+    if(!tg_id){
+        return toast("Откройте кабинет через Telegram");
+    }
+
+    if(!confirm("Сообщить сотрудникам, что вы едете за посылкой?")){
+        return;
+    }
+
+    toast("Отправляем запрос...");
+
+    const callbackName = "pickupCallback_" + Date.now();
+
+    window[callbackName] = function(result){
+
+        delete window[callbackName];
+
+        if(result.success){
+            toast("✅ Сотрудники уведомлены! Ждём вас.");
+        }else{
+            toast("❌ " + (result.error || "Ошибка отправки"));
+        }
+    };
+
+    const script = document.createElement("script");
+
+    script.src =
+        ADDON_API_URL +
+        "?action=pickup_request" +
+        "&tg_id=" + encodeURIComponent(tg_id) +
+        "&callback=" + callbackName;
+
+    script.onerror = function(){
+        delete window[callbackName];
+        toast("❌ Не удалось связаться с сервером");
+    };
+
+    document.body.appendChild(script);
+}
 
 </script>
 
