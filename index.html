@@ -3599,6 +3599,24 @@ function requestPickup(){
 }
 </script>
 
-</body>
+<!-- 📦 ПОСЫЛОК НЕТ — MODAL -->
+<div id="noParcelModal" class="pickup-modal">
+  <div class="pickup-modal-box">
+    <div class="pickup-modal-icon">📦</div>
 
+    <h3>Посылок пока нет</h3>
+
+    <p>У вас пока нет посылок в офисе.</p>
+
+    <p class="pickup-modal-small">
+      Когда посылки поступят, вы сможете забрать их.
+    </p>
+
+    <button onclick="closeNoParcelModal()">
+      Понятно
+    </button>
+  </div>
+</div>
+
+</body>
 </html>
